@@ -1,0 +1,6 @@
+{
+  "name": "AuditArch 3D — Isometric Builder & Chapter 17 Sampling Studio",
+  "description": "Interactive 3D isometric system architecture builder and live Chapter 17 Audit Sampling simulator (Arens et al., Grup A–C, Nonstatistical, MUS, and Variables Sampling).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

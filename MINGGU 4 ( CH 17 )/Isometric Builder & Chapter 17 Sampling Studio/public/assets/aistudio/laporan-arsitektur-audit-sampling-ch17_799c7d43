@@ -1,0 +1,227 @@
+﻿Laporan Pemodelan Arsitektur Sistem — Chapter 17 Audit Sampling
+LAPORAN DOKUMENTASI ARSITEKTUR SISTEM
+Pemodelan Diagram Arsitektur Chapter 17: Audit Sampling for Tests of Details of Balances
+Penerapan Kerangka Kerja SKILL- arch-diagram.md pada Buku Auditing and Assurance Services: An Integrated Approach (Edisi ke-18, Arens, Elder, & Beasley, 2023)
+Ringkasan Eksekutif Deliverable
+Tujuan Dokumen: Mendokumentasikan penerapan prinsip pemodelan arsitektur dari SKILL- arch-diagram.md terhadap materi Chapter 17 (Audit Sampling for Tests of Details of Balances), lengkap dengan spesifikasi elemen, alur tiga fase, dan kode diagram Mermaid.
+Status Eksekusi Skrip: File SKILL- arch-diagram.md yang diunggah hanya memuat dokumen panduan Markdown tanpa perangkat pelaksana (scripts/build.mjs, scripts/export.mjs, scripts/check.mjs, references/spec.md, dan aset tema CSS). Pemodelan dilakukan secara konseptual dan diwujudkan langsung sebagai halaman HTML interaktif di panel Studio serta diagram Mermaid.
+Arketipe & Tema Visual: Process with Loops + Percabangan Metode, dirender dengan tema default Night Terminal (latar gelap dengan pengkodean warna elemen berbasis peran dan aliran berlabel).
+	
+
+1. Penerapan SKILL- arch-diagram.md Tanpa Perangkat Eksekusi Lokal
+Panduan SKILL- arch-diagram.md dirancang untuk membaca sumber teknis—seperti repositori GitHub, artikel, atau PDF—lalu memodelkan arsitekturnya sebagai spesifikasi JSON dan merendernya menggunakan mesin tetap berbasis Node.js (Node >= 18) serta Chrome/Chromium. Karena sumber yang tersedia di proyek ini hanya mencakup file panduan Markdown tanpa direktori pendukung scripts/build.mjs, scripts/export.mjs, scripts/check.mjs, references/spec.md, maupun berkas tema CSS, skrip tersebut tidak dapat dijalankan secara langsung.
+Meskipun perangkat pelaksana lokal tidak tersedia, seluruh prinsip pemodelan arsitektur pada panduan tersebut tetap dapat diterapkan sepenuhnya untuk memetakan Chapter 17 ke dalam tiga keluaran nyata: spesifikasi pemodelan terstruktur, diagram alir standar format Mermaid, dan halaman web HTML interaktif yang tersedia langsung di panel Studio.
+Komponen pada SKILL- arch-diagram.md
+	Ketersediaan di Proyek
+	Strategi Penerapan pada Laporan & Studio
+	Aturan Pemodelan (§1–§3: Arketipe, Warna, Aliran, Kontainer)
+	Tersedia lengkap dalam dokumen Markdown
+	Diterapkan langsung untuk merancang struktur, 5 kategori warna, 4 kontainer fase, dan tipe aliran Chapter 17.
+	Skrip Build & Validasi (build.mjs, check.mjs, spec.md)
+	Tidak tersedia di proyek
+	Digantikan dengan perancangan struktur konseptual dan penyusunan diagram HTML interaktif melalui Studio.
+	Tema Visual (Night Terminal, Blueprint, Drafting, dll.)
+	Definisi tema tercantum; file CSS eksternal tidak tersedia
+	Mengikuti tema default Night Terminal (latar gelap, warna aksen biru/sian/hijau/amber/merah).
+	Format Output (§6: HTML Interaktif & Mermaid .md/.mmd)
+	Format dijelaskan dalam panduan
+	Dihasilkan sebagai halaman HTML interaktif di panel Studio serta kode Mermaid flowchart LR siap salin.
+	Pemisahan antara aturan pemodelan dan mesin rendering tersebut memastikan akurasi substansi audit tetap terjaga di seluruh format keluaran, baik pada versi HTML interaktif maupun pada diagram Mermaid.
+2. Spesifikasi Pemodelan Arsitektur Chapter 17
+Berdasarkan prinsip pemilihan struktur pada SKILL- arch-diagram.md, tata letak diagram harus mencerminkan bentuk proses dan jenis hubungan nyata dalam sumber, bukan dipaksakan mengikuti satu templat baku. Untuk materi Chapter 17: Audit Sampling for Tests of Details of Balances (Arens, Elder, & Beasley, 2023), karakteristik alurnya paling tepat dimodelkan menggunakan arketipe campuran Process with Loops dan Percabangan Metode.
+2.1 Pemilihan Arketipe Struktur
+* Alur Kerja Berfase (Process): Audit sampling untuk pengujian perincian saldo berjalan secara berurutan melalui tiga fase utama dan 14 langkah terdefinisi—mulai dari perencanaan sampel (Langkah 1–9), pemilihan sampel serta pelaksanaan prosedur audit (Langkah 10–11), hingga evaluasi hasil (Langkah 12–14).
+* Percabangan Metode Evaluasi: Pada tahap generalisasi hasil (Langkah 12), auditor memilih satu dari tiga pendekatan evaluasi salah saji berbasis nilai dolar: Nonstatistical Sampling, Monetary Unit Sampling (MUS), atau Variables Sampling.
+* Siklus Umpan Balik (Feedback Loops): Apabila hasil evaluasi menyimpulkan bahwa populasi ditolak (batas salah saji atau proyeksi melebihi Tolerable Misstatement), alur berbalik ke belakang melalui jalur putus-putus merah untuk memperluas ukuran sampel atau mengaudit ulang populasi yang telah diperbaiki klien.
+2.2 Klasifikasi Elemen dan Pengkodean Warna
+Panduan SKILL- arch-diagram.md menetapkan penggunaan 3 hingga 5 jenis elemen dengan warna konsisten sesuai perannya (bukan posisinya di kanvas), serta membatasi warna merah khusus untuk kondisi gagal atau siklus kesalahan. Tabel berikut merangkum klasifikasi lima jenis elemen pada arsitektur Chapter 17.
+Jenis Elemen (Layer)
+	Warna
+	Peran dalam Arsitektur
+	Komponen Chapter 17 yang Dicakup
+	Input Risiko & Parameter (input)
+	Biru
+	Menyediakan parameter risiko dan batas materialitas dari fase audit sebelumnya
+	Acceptable Audit Risk (AAR), Inherent Risk (IR), Control Risk (CR), hasil TOC/STOT/SAP, Tolerable Misstatement (TM), ARIA, dan ARIR.
+	Alur Inti 3 Fase (core)
+	Sian
+	Menjalankan tahapan prosedural sampling dari perencanaan hingga pengujian lapangan
+	Fase 1: Plan the Sample (Langkah 1–9) dan Fase 2: Select & Perform Procedures (Langkah 10–11, mis. konfirmasi piutang).
+	Metode Evaluasi Dolar (method)
+	Hijau
+	Mengukur dan memproyeksikan salah saji moneter dari sampel ke populasi
+	Nonstatistical Sampling (stratifikasi & rumus AICPA), Monetary Unit Sampling (PPS, tainting %, Upper Bound), dan Variables Sampling (Difference, Ratio, Mean-per-Unit).
+	Evaluasi & Keputusan (decision)
+	Amber
+	Menilai aspek kualitatif salah saji dan memutuskan akseptabilitas saldo akun
+	Fase 3: Analisis salah saji (Langkah 13), perbandingan hasil dengan TM (Langkah 14), dan status Populasi Diterima.
+	Penolakan & Error Loop (reject)
+	Merah (putus-putus)
+	Menangani kondisi penolakan populasi dan memicu langkah perbaikan
+	Status Populasi Ditolak serta opsi tindak lanjut: perluasan ukuran sampel, perbaikan populasi & audit ulang, usulan penyesuaian, atau penundaan hingga area audit lain selesai.
+	Temuan kunci dari pemetaan warna di atas adalah pemisahan tegas antara parameter masukan (biru) yang berasal dari Fase I–II dengan mekanisme evaluasi kuantitatif (hijau) di Fase III, sehingga auditor dapat menelusuri langsung bagaimana perubahan penilaian risiko memengaruhi ukuran sampel dan kesimpulan akhir.
+2.3 Kontainer (Groups) dan Tipe Aliran (Typed Flows)
+Node-node yang berada dalam satu batas fase atau rumpun metode dibungkus dalam empat kontainer (subgraphs) untuk memperjelas struktur tanggung jawab:
+* Fase 1 — Plan the Sample (Langkah 1–9): Membungkus definisi tujuan uji, populasi, unit sampling, serta penetapan ukuran sampel awal.
+* Fase 2 — Select & Perform (Langkah 10–11): Membungkus pemilihan item sampel dan pelaksanaan prosedur audit (seperti konfirmasi piutang dan prosedur alternatif).
+* 3 Metode Evaluasi Dolar (Langkah 12): Membungkus tiga jalur perhitungan proyeksi dan risiko sampling (Nonstatistical, MUS, dan Variables Sampling).
+* Fase 3 — Evaluate Results (Langkah 13–14): Membungkus analisis kualitatif salah saji dan pengambilan keputusan akseptabilitas saldo akun.
+Setiap penghubung (edge) antar-node diberi tipe aliran dan label singkat untuk menjelaskan apa yang mengalir: aliran biru solid untuk umpan faktor risiko dan parameter (TM, ARIA, ARIR); aliran sian solid untuk urutan prosedural standar antarfase; aliran hijau solid untuk distribusi data sampel ke metode evaluasi dan keluaran batas estimasi (point estimate, Upper Misstatement Bound, atau UCL/LCL); serta aliran merah putus-putus khusus untuk jalur penolakan populasi dan siklus umpan balik.
+3. Arsitektur 14 Langkah Audit Sampling pada Tests of Details of Balances
+Berbeda dengan pengujian pengendalian dan pengujian substantif atas transaksi (Chapter 15) yang mengukur tingkat pengecualian (exception rate) berbasis atribut, audit sampling pada pengujian perincian saldo (Chapter 17) bertujuan menentukan apakah saldo akun yang diaudit disajikan secara wajar dalam satuan moneter (dolar) (Arens, Elder, & Beasley, 2023). Seluruh metode di Chapter 17—baik nonstatistik, MUS, maupun variables sampling—mengikuti kerangka 3 fase dan 14 langkah berikut.
+Fase
+	Langkah
+	Aktivitas Utama pada Tests of Details of Balances
+	Perbedaan Kunci vs. Pengujian Transaksi (Ch. 15)
+	Fase 1: Plan the Sample
+	1
+	Menetapkan tujuan pengujian audit (menilai kewajaran saldo akun tercatat).
+	Fokus pada saldo akhir akun, bukan efektivitas pengendalian atau kelas transaksi.
+	Fase 1: Plan the Sample
+	2
+	Memutuskan apakah audit sampling diterapkan (mis. item sangat besar diaudit 100%).
+	Sering memisahkan item bernilai besar untuk pemeriksaan 100% di luar sampel.
+	Fase 1: Plan the Sample
+	3
+	Mendefinisikan salah saji (misstatement) dan membedakannya dari timing difference.
+	Mengukur selisih nilai moneter, bukan sekadar deviasi atribut ya/tidak.
+	Fase 1: Plan the Sample
+	4
+	Mendefinisikan populasi sebagai item pembentuk saldo dolar tercatat (sering distratifikasi).
+	Populasi dapat distratifikasi berdasarkan ukuran dolar atau berupa total dolar tercatat (MUS).
+	Fase 1: Plan the Sample
+	5
+	Mendefinisikan unit sampling (mis. nomor pelanggan untuk konfirmasi, atau $1 untuk MUS).
+	Unit sampling bisa berupa unit fisik (akun) atau unit moneter ($1 individual).
+	Fase 1: Plan the Sample
+	6
+	Menetapkan Tolerable Misstatement (TM)—penerapan performance materiality pada prosedur sampling.
+	Menggunakan batas moneter (Tolerable Misstatement), bukan Tolerable Exception Rate (TER).
+	Fase 1: Plan the Sample
+	7
+	Menetapkan Acceptable Risk of Incorrect Acceptance (ARIA) (serta ARIR pada Variables Sampling).
+	Menggunakan ARIA (risiko salah menerima saldo salah saji material), bukan ARO.
+	Fase 1: Plan the Sample
+	8
+	Mengestimasi salah saji dalam populasi berdasarkan pengalaman lalu dan penilaian risiko.
+	Mengestimasi nilai salah saji moneter (dan standar deviasi pada Variables), bukan EPER.
+	Fase 1: Plan the Sample
+	9
+	Menentukan ukuran sampel awal (n) dengan pertimbangan profesional atau rumus statistik.
+	Dipengaruhi TM, ARIA, estimasi salah saji, saldo dolar populasi, serta variabilitas.
+	Fase 2: Select & Perform
+	10
+	Memilih sampel (acak sederhana, sistematis, berstrata, atau PPS).
+	Pemilihan PPS atau berstrata menekankan item bernilai dolar besar.
+	Fase 2: Select & Perform
+	11
+	Melaksanakan prosedur audit (mis. konfirmasi positif piutang & prosedur alternatif).
+	Mengukur nilai audit aktual setiap item sampel untuk menghitung selisih salah saji.
+	Fase 3: Evaluate Results
+	12
+	Menggeneralisasi hasil sampel ke populasi (point estimate + allowance for sampling risk).
+	Menghasilkan estimasi dolar / batas atas salah saji / interval keyakinan, bukan CUER.
+	Fase 3: Evaluate Results
+	13
+	Menganalisis sifat kualitatif dan penyebab setiap salah saji.
+	Menilai implikasi terhadap area audit lain dan kebutuhan revisi penilaian risiko.
+	Fase 3: Evaluate Results
+	14
+	Memutuskan akseptabilitas populasi dengan membandingkan hasil terhadap Tolerable Misstatement.
+	Jika diterima, saldo wajar; jika ditolak, memicu salah satu dari lima jalur tindak lanjut.
+	Langkah 7 (penetapan ARIA) menjadi jembatan arsitektur antara Fase I–II dengan Fase III: pengendalian internal yang efektif (Control Risk rendah), Inherent Risk rendah, hasil memuaskan dari Substantive Tests of Transactions dan Substantive Analytical Procedures, serta Acceptable Audit Risk yang lebih tinggi memungkinkan auditor menaikkan ARIA, sehingga ukuran sampel yang dibutuhkan pada Tests of Details of Balances menjadi lebih kecil (Arens, Elder, & Beasley, 2023).
+4. Perbandingan Tiga Metode Evaluasi Dolar dan Jalur Penolakan Populasi
+Pada Langkah 12, auditor memilih metode evaluasi yang paling sesuai dengan ekspektasi salah saji, ketersediaan data elektronik, dan kebutuhan kuantifikasi risiko sampling. Perbedaan mekanisme kerja ketiga metode tersebut dirangkum pada tabel berikut.
+Metode Evaluasi
+	Unit Sampling & Seleksi
+	Mekanisme Penentuan Ukuran Sampel
+	Proyeksi & Evaluasi Risiko (Langkah 12 & 14)
+	Karakteristik & Batasan Utama
+	Nonstatistical Sampling
+	Unit fisik (mis. nomor pelanggan); umumnya menggunakan stratifikasi nilai dolar (item > TM diaudit 100%).
+	Pertimbangan profesional atau rumus AICPA: n = (Recorded Amount x Confidence Factor) / Tolerable Misstatement.
+	Menghitung point estimate per strata secara tertimbang lalu mengevaluasi risiko sampling secara subjektif (TM minus point estimate dan faktor pendukung lain).
+	Fleksibel dan mudah diterapkan, namun tidak dapat mengukur risiko sampling secara matematis formal.
+	Monetary Unit Sampling (MUS)
+	1 dolar individual; seleksi otomatis Probability Proportional to Size (PPS) menggunakan interval sampling atau angka acak dolar.
+	Menggunakan tabel Confidence Factor (ARIA & rasio expected/TM): n = Confidence Factor / (TM % dari populasi).
+	Menghitung tainting % (salah saji / nilai tercatat), proyeksi per interval, basic precision, dan incremental allowance menjadi Upper Misstatement Bound; diterima jika Bound <= TM.
+	Otomatis memprioritaskan saldo besar dan ideal bila sedikit/nol salah saji diharapkan; namun tidak dapat menguji saldo nol/negatif maupun tujuan completeness tanpa uji tambahan.
+	Variables Sampling
+	Unit fisik (akun/item); acak sederhana atau berstrata. Mencakup Difference, Ratio, dan Mean-per-Unit Estimation.
+	Rumus statistik berbasis distribusi normal yang memasukkan standar deviasi estimasi (SD*), ZA (ARIA), dan ZR (ARIR).
+	Menghitung point estimate, standar deviasi sampel, computed precision interval (CpI), dan batas keyakinan UCL/LCL; populasi diterima bila batas keyakinan berada dalam rentang TM.
+	Difference Estimation sering menghasilkan sampel lebih kecil; membutuhkan estimasi standar deviasi awal dan tetap berlaku untuk saldo nol maupun negatif.
+	Sebagaimana ditegaskan pada ilustrasi kasus Hart Lumber Company dan contoh perhitungan MUS dalam Arens, Elder, & Beasley (2023), memilih metode yang tepat saja belum cukup: auditor wajib membandingkan Upper Misstatement Bound (pada MUS) atau LCL/UCL (pada Variables Sampling) dengan Tolerable Misstatement sebelum mengambil keputusan penerimaan populasi.
+4.1 Lima Opsi Tindak Lanjut saat Populasi Ditolak (Error / Feedback Loop)
+Apabila evaluasi menunjukkan bahwa salah saji aktual maupun proyeksi beserta cadangan risiko sampling berpotensi melampaui Tolerable Misstatement, populasi dinyatakan tidak dapat diterima. Arens, Elder, & Beasley (2023) menetapkan lima opsi tindakan yang dapat ditempuh auditor:
+* 1. Menunggu Penyelesaian Area Audit Lain (Take No Action Until Other Audit Areas Are Completed): Auditor menunda tindakan hingga seluruh area audit selesai guna menilai apakah salah saji keseluruhan laporan keuangan masih berada di bawah materialitas atau saling menghapus (offsetting) tanpa menyesatkan pengguna laporan keuangan.
+* 2. Memperluas Pengujian pada Area Masalah Spesifik (Perform Expanded Audit Tests in Specific Areas): Jika analisis salah saji menunjukkan pola kesalahan terisolasi pada jenis transaksi tertentu (misalnya kegagalan mencatat retur penjualan), pengujian diperluas secara terfokus pada area tersebut.
+* 3. Memperluas Ukuran Sampel (Increase the Sample Size): Menambah jumlah sampel untuk menekan risiko sampling apabila tingkat dan arah salah saji pada sampel tambahan serupa dengan sampel awal, meskipun langkah ini sering berbiaya tinggi dan sulit dibuka kembali untuk prosedur seperti konfirmasi piutang.
+* 4. Meminta Klien Menyesuaikan Saldo Akun (Adjust the Account Balance): Klien diminta mencatat jurnal penyesuaian atas salah saji faktual (dan dalam kondisi tertentu sebesar point estimate), sehingga estimasi salah saji turun dan ruang allowance for sampling risk yang tersisa kembali dievaluasi terhadap TM.
+* 5. Meminta Klien Memperbaiki Populasi dan Mengaudit Ulang (Request the Client to Correct the Population): Jika catatan klien dinilai sangat tidak memadai, klien diminta memperbaiki seluruh daftar/catatan akun (misalnya daftar piutang usaha), lalu auditor melaksanakan pengujian ulang atas populasi yang telah diperbaiki.
+5. Diagram Arsitektur Lengkap dalam Format Mermaid
+Kode diagram berikut menerjemahkan spesifikasi pemodelan Bagian 2 ke dalam sintaks standar Mermaid (flowchart LR) sesuai aturan pemetaan pada SKILL- arch-diagram.md: layers dipetakan menjadi classDef, kontainer fase menjadi subgraph, dan tipe aliran menjadi linkStyle (dengan garis putus-putus merah untuk jalur penolakan populasi).
+flowchart LR
+   classDef input fill:#0f2942,stroke:#3b82f6,color:#dbeafe,stroke-width:2px
+   classDef core fill:#0c2d36,stroke:#06b6d4,color:#cffafe,stroke-width:2px
+   classDef method fill:#0d3326,stroke:#10b981,color:#d1fae5,stroke-width:2px
+   classDef decision fill:#3b2606,stroke:#f59e0b,color:#fef3c7,stroke-width:2px
+   classDef reject fill:#3f1215,stroke:#ef4444,color:#fee2e2,stroke-width:2px,stroke-dasharray: 5 5
+    RISK["<b>Input Risiko & Bukti Sebelumnya</b><br/>AAR, IR, CR; hasil TOC, STOT, SAP<br/>(Phase I-II & Prosedur Analitis)"]:::input
+   PARAM["<b>Parameter Sampling</b><br/>Tolerable Misstatement (TM),<br/>ARIA, & ARIR (untuk Variables)"]:::input
+    subgraph FASE1["Fase 1: Plan the Sample (Langkah 1-9)"]
+       direction TB
+       P1_DEF["<b>Definisi Uji & Populasi (L1-5)</b><br/>Tujuan saldo, kelayakan sampling,<br/>salah saji, populasi tercatat, unit sampling"]:::core
+       P1_SIZE["<b>Ukuran Sampel Awal (L6-9)</b><br/>TM, ARIA, estimasi salah saji,<br/>hitung ukuran sampel n"]:::core
+   end
+    subgraph FASE2["Fase 2: Select & Perform (Langkah 10-11)"]
+       direction TB
+       P2_SEL["<b>Seleksi Sampel (L10)</b><br/>Acak, sistematis, berstrata,<br/>atau PPS (dollar unit)"]:::core
+       P2_PROC["<b>Prosedur Audit (L11)</b><br/>Konfirmasi piutang & prosedur alternatif,<br/>identifikasi salah saji aktual"]:::core
+   end
+    subgraph METODE["3 Metode Evaluasi Dolar (Langkah 12)"]
+       direction TB
+       M_NON["<b>Nonstatistical Sampling</b><br/>Stratifikasi nilai dolar, rumus AICPA,<br/>point estimate & risiko subjektif"]:::method
+       M_MUS["<b>Monetary Unit Sampling (MUS)</b><br/>Unit $1, PPS, tainting %,<br/>basic precision + incremental -> Upper Bound"]:::method
+       M_VAR["<b>Variables Sampling</b><br/>Difference, ratio, mean-per-unit;<br/>std deviasi, precision interval -> UCL/LCL"]:::method
+   end
+    subgraph FASE3["Fase 3: Evaluate Results (Langkah 13-14)"]
+       direction TB
+       P3_ANAL["<b>Analisis Salah Saji (L13)</b><br/>Evaluasi sifat kualitatif,<br/>penyebab, & dampak salah saji"]:::decision
+       P3_DEC["<b>Keputusan Akseptabilitas (L14)</b><br/>Bandingkan hasil proyeksi/batas atas<br/>terhadap Tolerable Misstatement"]:::decision
+   end
+    ACC["<b>Populasi Diterima</b><br/>Saldo akun dinyatakan wajar"]:::decision
+   REJ["<b>Populasi Ditolak (Tindak Lanjut)</b><br/>Perluas sampel, perbaiki populasi & audit ulang,<br/>usul penyesuaian, atau cek area audit lain"]:::reject
+    RISK -->|"Faktor risiko & hasil uji"| PARAM
+   PARAM -->|"TM, ARIA, ARIR"| P1_SIZE
+   P1_DEF -->|"Populasi & unit sampling"| P1_SIZE
+   P1_SIZE -->|"Ukuran sampel awal n"| P2_SEL
+   P2_SEL -->|"Item sampel terpilih"| P2_PROC
+   P2_PROC -->|"Data salah saji (Nonstat)"| M_NON
+   P2_PROC -->|"Data salah saji (PPS)"| M_MUS
+   P2_PROC -->|"Nilai audit & tercatat"| M_VAR
+   M_NON -->|"Point estimate"| P3_ANAL
+   M_MUS -->|"Upper Misstatement Bound"| P3_ANAL
+   M_VAR -->|"UCL & LCL"| P3_ANAL
+   P3_ANAL -->|"Hasil analisis"| P3_DEC
+   P3_DEC -->|"Hasil <= TM"| ACC
+   P3_DEC -.->|"Hasil > TM (Ditolak)"| REJ
+   REJ -.->|"Perluas ukuran sampel"| P1_SIZE
+   REJ -.->|"Audit ulang populasi diperbaiki"| P2_PROC
+    linkStyle 0,1 stroke:#3b82f6,stroke-width:2px
+   linkStyle 2,3,4,11,12 stroke:#06b6d4,stroke-width:2px
+   linkStyle 5,6,7,8,9,10 stroke:#10b981,stroke-width:2px
+   linkStyle 13,14,15 stroke:#ef4444,stroke-width:2px,stroke-dasharray: 5 5
+
+
+Catatan Penataan Tata Letak Mermaid
+Sesuai catatan format Mermaid pada SKILL- arch-diagram.md, mesin Mermaid menentukan koordinat posisi node secara otomatis. Oleh karena itu, tata letak visual saat kode di atas dirender pada GitHub, Notion, atau editor Markdown dapat berbeda dari tata letak kanvas tetap pada versi halaman web HTML interaktif di panel Studio.
+	
+
+6. Ringkasan Deliverable dan Referensi Sumber
+Penerapan kerangka SKILL- arch-diagram.md terhadap Chapter 17 menghasilkan tiga bentuk keluaran yang saling melengkapi: laporan spesifikasi arsitektur ini (file Word .docx), kode diagram alir standar Mermaid siap tempel untuk dokumentasi berbasis teks, serta halaman web interaktif bertema Night Terminal yang dapat dibuka langsung melalui panel Studio.
+Referensi Sumber Proyek
+* Arens, A. A., Elder, R. J., & Beasley, M. S. (2023). Auditing and Assurance Services: An Integrated Approach (18th ed.), Chapter 17: Audit Sampling for Tests of Details of Balances (hlm. 609–649).
+* SKILL- arch-diagram.md. Panduan pemodelan arsitektur sistem, pemilihan arketipe, klasifikasi elemen dan warna, tipe aliran, tema visual, serta ekspor format HTML/Mermaid.
+Disusun oleh Gemini Notebook  |  Halaman  dari

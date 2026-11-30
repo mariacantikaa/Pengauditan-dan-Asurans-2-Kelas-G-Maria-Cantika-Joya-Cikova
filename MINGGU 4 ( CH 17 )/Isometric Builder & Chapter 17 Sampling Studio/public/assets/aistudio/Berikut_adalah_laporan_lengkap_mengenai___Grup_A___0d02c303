@@ -1,0 +1,32 @@
+﻿Berikut adalah laporan lengkap mengenai Grup A (Fase I: Merencanakan Sampel / Plan the Sample, Langkah 1–9) berdasarkan materi Chapter 17 (Audit Sampling for Tests of Details of Balances) dari buku Auditing and Assurance Services (Arens et al.) yang terdapat di dalam Gemini Notebook.
+Laporan Bab 17: Grup A — Fase I (Merencanakan Sampel / Langkah 1–9)
+1. Pendahuluan
+Grup A merepresentasikan Fase I: Merencanakan Sampel dalam kerangka 14 langkah audit sampling untuk pengujian terperinci atas saldo akun 700. Fase ini bertujuan untuk meletakkan fondasi yang sistematis sebelum auditor memilih item sampel dan mengumpulkan bukti audit di lapangan.
+2. Rincian Langkah-Langkah dalam Grup A (Langkah 1–9)
+Berikut adalah rincian tahapan perencanaan sampel dari awal hingga penentuan ukuran sampel awal:
+* Langkah 1 & 3: Menetapkan Tujuan Uji & Salah Saji
+* Menentukan tujuan pengujian spesifik untuk saldo akun tertentu (misalnya, pengujian piutang dagang seperti pada Tabel 17-1 dalam buku Arens) 701.
+* Membedakan antara salah saji aktual dari klien (misalnya kesalahan pencatatan atau faktur yang salah) dengan timing difference (perbedaan waktu pencatatan).
+* Langkah 2: Menilai Kelayakan Sampling Audit (Audit Sampling Eligibility)
+* Menentukan apakah pendekatan sampling tepat digunakan untuk populasi tersebut.
+* Item yang nilainya melebihi tolerable misstatement (materialitas kinerja) atau item bernilai tinggi seringkali diaudit secara 100% (100% examination) alih-alih di-sampling 701.
+* Langkah 4: Mendefinisikan Populasi & Stratifikasi
+* Menentukan batas populasi yang akan diuji secara keseluruhan 702.
+* Melakukan stratifikasi (membagi populasi menjadi beberapa sub-kelompok atau stratum berdasarkan nilai dolar) untuk mengurangi variabilitas item dan memfokuskan pengujian pada item-item bernilai besar (misalnya Stratum 1 > $15.000) 702.
+* Langkah 5: Mendefinisikan Unit Sampling
+* Menentukan unit fisik atau moneter yang akan dipilih.
+* Untuk sampling Nonstatistik atau Variables Sampling, unit sampling biasanya berupa nomor akun, nomor pelanggan, atau dokumen individual.
+* Untuk Monetary Unit Sampling (MUS), unit sampling berupa setiap $1 individual dari saldo tercatat.
+* Langkah 6–8: Menetapkan TM, ARIA, dan Estimasi Salah Saji
+* Tolerable Misstatement (TM): Menetapkan batas maksimum salah saji yang dapat diterima pada suatu akun (misalnya $15.000) 701.
+* Acceptable Risk of Incorrect Acceptance (ARIA): Menentukan tingkat risiko yang dapat diterima auditor bahwa sampel menyimpulkan saldo wajar padahal aslinya salah saji material. ARIA menentukan Confidence Factor (CF) 701, 703.
+* Estimasi Salah Saji Populasi: Memperkirakan tingkat salah saji berdasarkan pengalaman audit sebelumnya atau hasil pengujian sebelumnya.
+* Langkah 9: Menghitung Ukuran Sampel Awal (Initial Sample Size)
+* Menggunakan rumus standar (seperti rumus AICPA pada Fig. 17-2) yang melibatkan variabel populasi tersisa, Tolerable Misstatement, dan Confidence Factor 704:
+$$\text{Ukuran Sampel Awal} = \frac{\text{Nilai Populasi Tersisa} \times \text{Confidence Factor}}{\text{Tolerable Misstatement}}$$
+* Ilustrasi: Berdasarkan data bab 17, dengan populasi tersisa $118.340 dan TM $15.000 serta ARIA 14% (CF = 2), diperoleh ukuran sampel awal sekitar 16 item yang dialokasikan ke stratum berikutnya (misalnya Stratum 2 dan Stratum 3) 704.
+3. Peran Strategis Grup A dalam Arsitektur Audit
+* Sebagai Gerbang Kendali Mutu: Fase I memastikan bahwa parameter risiko (seperti hasil pengujian pengendalian / Tests of Controls dan Substantive Analytical Procedures) terintegrasi secara tepat ke dalam desain ukuran sampel 700.
+* Titik Sambung ke Fase II: Output dari Grup A (berupa daftar unit sampling terpilih dan ukuran sampel $n$) langsung disalurkan ke Grup B (Fase II: Seleksi & Eksekusi Prosedur Audit) 700.
+* Jalur Umpan Balik (Feedback Loop): Apabila pada akhir pengujian (Fase III) populasi ditolak karena melebihi batas toleransi, alur proses dapat ditarik kembali ke Grup A untuk melakukan penyesuaian stratifikasi atau memperbesar ukuran sampel 700.
+Jika Anda memerlukan dokumen ini dalam format file unduhan (seperti .docx atau laporan terstruktur lainnya), silakan sampaikan agar saya buatkan file pendukungnya!
