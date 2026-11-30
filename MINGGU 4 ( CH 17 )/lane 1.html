@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grup A - Fase I: Merencanakan Sampel (Langkah 1–9)</title>
+    <style>
+        :root {
+            --bg-dark: #09131d;
+            --card-bg: #0f2233;
+            --border-color: #1e3a5f;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --text-main: #dbeafe;
+            --text-muted: #93c5fd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--accent-cyan);
+            font-size: 24px;
+            margin: 0 0 10px 0;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .step-card {
+            background: rgba(15, 34, 51, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .step-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .calculator-section {
+            background: #0c1a29;
+            border: 1px dashed var(--accent-cyan);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .calculator-section h2 {
+            font-size: 18px;
+            color: var(--accent-cyan);
+            margin-top: 0;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .calc-row input {
+            background: #09131d;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 10px;
+            border-radius: 4px;
+            width: 120px;
+            text-align: right;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            font-weight: bold;
+            color: var(--accent-cyan);
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Grup A: Fase I — Merencanakan Sampel (Langkah 1–9)</h1>
+        <p class="subtitle">Berdasarkan Bab 17: Audit Sampling for Tests of Details of Balances (Arens et al.)</p>
+    </header>
+
+    <div class="step-grid">
+        <!-- Langkah 1 & 3 -->
+        <div class="step-card">
+            <span class="step-number">LANGKAH 1 & 3</span>
+            <h3>Tujuan & Salah Saji</h3>
+            <p>Menetapkan tujuan pengujian saldo akun spesifik serta membedakan antara salah saji aktual klien dengan perbedaan waktu pencatatan (<i>timing difference</i>).</p>
+        </div>
+
+        <!-- Langkah 2 -->
+        <div class="step-card">
+            <span class="step-number">LANGKAH 2</span>
+            <h3>Kelayakan Sampling</h3>
+            <p>Menentukan apakah metode sampling tepat digunakan. Item bernilai sangat tinggi (> TM) harus diperiksa 100% secara penuh.</p>
+        </div>
+
+        <!-- Langkah 4 -->
+        <div class="step-card">
+            <span class="step-number">LANGKAH 4</span>
+            <h3>Populasi & Stratifikasi</h3>
+            <p>Membatasi populasi akun dan melakukan stratifikasi berdasarkan nilai dolar untuk memfokuskan sampel pada kelompok bernilai besar.</p>
+        </div>
+
+        <!-- Langkah 5 -->
+        <div class="step-card">
+            <span class="step-number">LANGKAH 5</span>
+            <h3>Unit Sampling</h3>
+            <p>Menentukan unit fisik/moneter yang akan dipilih, seperti nomor akun, pelanggan, atau setiap satuan $1 moneter individual (MUS).</p>
+        </div>
+
+        <!-- Langkah 6 - 8 -->
+        <div class="step-card">
+            <span class="step-number">LANGKAH 6 – 8</span>
+            <h3>TM, ARIA & Estimasi</h3>
+            <p>Menetapkan Tolerable Misstatement, Acceptable Risk of Incorrect Acceptance (ARIA), dan memperkirakan tingkat salah saji populasi awal.</p>
+        </div>
+
+        <!-- Langkah 9 -->
+        <div class="step-card">
+            <span class="step-number">LANGKAH 9</span>
+            <h3>Ukuran Sampel Awal</h3>
+            <p>Menghitung ukuran sampel ($n$) menggunakan rumus standar AICPA berdasarkan populasi tersisa, faktor keyakinan, dan batas toleransi.</p>
+        </div>
+    </div>
+
+    <!-- Simulasi Kalkulator Kecil Sesuai Bab 17 -->
+    <div class="calculator-section">
+        <h2>Kalkulator Ringkas Ukuran Sampel (Fig. 17-2)</h2>
+        <div class="calc-row">
+            <span>Nilai Populasi Tersisa ($):</span>
+            <input type="number" id="populasi" value="118340" oninput="hitungSampel()">
+        </div>
+        <div class="calc-row">
+            <span>Tolerable Misstatement / TM ($):</span>
+            <input type="number" id="tm" value="15000" oninput="hitungSampel()">
+        </div>
+        <div class="calc-row">
+            <span>Confidence Factor (CF dari ARIA):</span>
+            <input type="number" id="cf" value="2" step="0.5" oninput="hitungSampel()">
+        </div>
+        <div class="result-box">
+            <span>Estimasi Ukuran Sampel Awal ($n$):</span>
+            <span id="hasilSampel">16 item</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function hitungSampel() {
+        let pop = parseFloat(document.getElementById('populasi').value) || 0;
+        let tm = parseFloat(document.getElementById('tm').value) || 1;
+        let cf = parseFloat(document.getElementById('cf').value) || 0;
+        
+        let hasil = (pop * cf) / tm;
+        let pembulatan = Math.ceil(hasil);
+        
+        document.getElementById('hasilSampel').innerText = pembulatan + " item (Tepat: " + hasil.toFixed(2) + ")";
+    }
+</script>
+
+</body>
+</html>
