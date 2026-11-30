@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command Center Anatomi Interaktif Audit Siklus Piutang PT DPN</title>
+<style>
+  :root {
+    --bg: #090b10;
+    --card: #121620;
+    --panel: #181f2c;
+    --ink: #e2e8f0;
+    --muted: #8b9bb4;
+    --line: #273449;
+    --cyan: #00f0ff;
+    --gold: #f59e0b;
+    --emerald: #10b981;
+    --alert: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  
+  [data-theme="light"] {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --panel: #e6ebf2;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #cbd5e1;
+    --cyan: #0284c7;
+    --gold: #d97706;
+    --emerald: #059669;
+    --alert: #dc2626;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    padding: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    background-image: 
+      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  
+  .wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 24px; }
+  
+  .masthead {
+    background: var(--card);
+    border: 1.5px solid var(--cyan);
+    border-radius: 8px;
+    padding: 20px 24px;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+  }
+  
+  .tag-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--cyan); text-transform: uppercase;
+  }
+  
+  .top-tools {
+    display: flex; gap: 10px; align-items: center;
+  }
+  
+  .pill {
+    background: var(--cyan); color: var(--bg); font-weight: 700;
+    padding: 2px 8px; border-radius: 3px; font-family: var(--mono);
+  }
+  
+  h1 { font-family: var(--serif); margin: 0 0 8px; font-size: clamp(1.4rem, 2.5vw, 2.1rem); color: var(--ink); }
+  .sub { margin: 0 0 16px; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+  
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+  }
+  .kpi small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+  .kpi strong { display: block; font-family: var(--mono); font-size: 1.25rem; margin: 4px 0; color: var(--cyan); }
+  .kpi span { font-family: var(--mono); font-size: 11px; color: var(--alert); }
+
+  .anatomy-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line);
+  }
+  .fig-id {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    background: var(--cyan); color: var(--bg); padding: 2px 8px; border-radius: 3px;
+  }
+  .fig-title { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+  .stage { background: color-mix(in srgb, var(--bg) 80%, black 20%); border-bottom: 1px solid var(--line); position: relative; }
+  svg.iso { display: block; width: 100%; height: auto; user-select: none; filter: drop-shadow(0 0 8px rgba(0,240,255,0.15)); }
+  
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 10px 18px; border-bottom: 1px solid var(--line); background: var(--card);
+  }
+  .hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .readout {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    color: var(--cyan); background: color-mix(in srgb, var(--cyan) 10%, var(--card)); border: 1px solid var(--line);
+    padding: 4px 10px; border-radius: 4px; letter-spacing: 0.5px;
+  }
+  
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line);
+  }
+  button {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    padding: 8px 12px; border-radius: 4px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer;
+    transition: all 150ms ease;
+  }
+  button:hover { background: var(--cyan); color: var(--bg); border-color: var(--cyan); box-shadow: 0 0 10px rgba(0,240,255,0.4); }
+  button:active { transform: translateY(1px); }
+  button.active { background: var(--cyan); color: var(--bg); border-color: var(--cyan); box-shadow: 0 0 12px rgba(0,240,255,0.6); }
+  
+  input[type="range"] { accent-color: var(--cyan); cursor: pointer; }
+  
+  .subcard {
+    padding: 14px 18px; display: grid; gap: 10px; background: var(--card);
+  }
+  .detail-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  .detail-box {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px;
+  }
+  .detail-box label {
+    display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase;
+  }
+  .detail-box div { font-size: 13px; margin-top: 3px; font-weight: 600; color: var(--ink); }
+  
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .swatch {
+    display: inline-block; width: 10px; height: 10px; border: 1px solid var(--line);
+    border-radius: 2px; vertical-align: middle; margin-right: 5px;
+  }
+
+  .ajp-panel {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; padding: 18px;
+  }
+  .ajp-list { display: grid; gap: 8px; }
+  .ajp-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .ajp-item:hover { border-color: var(--cyan); }
+  .ajp-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--cyan); cursor: pointer; }
+  
+  .verdict-box {
+    background: var(--panel); border: 1.5px solid var(--cyan); border-radius: 6px; padding: 16px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    box-shadow: inset 0 0 15px rgba(0,240,255,0.05);
+  }
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    padding: 4px 8px; border-radius: 3px; border: 1px solid currentColor; text-transform: uppercase;
+  }
+  .b-warn { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
+  .b-ok { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+  .b-err { background: rgba(239, 68, 68, 0.15); color: var(--alert); }
+  
+  .iso-click { cursor: pointer; transition: filter 150ms ease; }
+  .iso-click:hover { filter: brightness(1.3) drop-shadow(0 0 6px var(--cyan)); }
+  .paused-overlay { filter: grayscale(0.8) opacity(0.5); pointer-events: none; }
+
+  @media (max-width: 760px) { .ajp-panel { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-theme="dark">
+<main class="wrap">
+  <header class="masthead">
+    <div class="tag-row">
+      <span><span class="pill">KKP C.100</span> PT Distribusi Perkakas Nusantara · FYE 31 Des 2023</span>
+      <div class="top-tools">
+        <button type="button" id="btn-power" onclick="togglePower()">Sistem: AKTIF</button>
+        <button type="button" id="audio-toggle" onclick="toggleAudio()">🔊 Audio: OFF</button>
+        <button type="button" id="theme-toggle" onclick="toggleTheme()">☀️ Theme: Light</button>
+      </div>
+    </div>
+    <h1>Command Center Anatomi Audit Siklus Penjualan &amp; Piutang Usaha</h1>
+    <p class="sub">
+      Visualisasi Cyber Isometrik Alur Audit Mundur 6 Lapisan, Gerbang Cutoff #SJ-4510, Anomali Table 16-3, &amp; Simulasi AJP.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><small>Penjualan Bersih Audited</small><strong>Rp 71,032 M</strong><span>Koreksi −Rp 320,0 Jt</span></div>
+      <div class="kpi"><small>Piutang Bruto Audited</small><strong>Rp 10,180 M</strong><span>Koreksi −Rp 620,0 Jt</span></div>
+      <div class="kpi"><small>Penyisihan Audited (7,50%)</small><strong>Rp 763,6 Jt</strong><span>Kurang Saji +Rp 223,6 Jt</span></div>
+      <div class="kpi"><small>Materialitas (PM / TE / SUM)</small><strong>Rp 300 / 150 / 7,5 Jt</strong><span>Dampak EBT −Rp 543,6 Jt</span></div>
+    </div>
+  </header>
+
+  <!-- FIG 1: 6-LAYER RIG -->
+  <section class="anatomy-card" id="card-rig">
+    <div class="card-head">
+      <span class="fig-id">Fig 1</span>
+      <span class="fig-title">Rig Kalibrator 6 Lapisan Kertas Kerja (Cyber Vouching vs Tracing)</span>
+    </div>
+    <div class="stage">
+      <svg id="svg-rig" class="iso" viewBox="0 0 880 460" aria-label="Rig kalibrator 6 lapisan cyber audit"></svg>
+    </div>
+    <div class="card-foot">
+      <span class="hint">Interaksi: Klik baki lapisan pada rig, ganti mode audit, atau geser kalibrator kedalaman.</span>
+      <span id="rig-readout" class="readout">L1/6 · LAPORAN KEUANGAN · EBT −Rp 543,6 JT</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="dir-vouch" class="active" onclick="setDir('vouch')">Vouching Mundur (LK → Bukti)</button>
+      <button type="button" id="dir-trace" onclick="setDir('trace')">Tracing Maju (Dok → LK)</button>
+      <label style="font-family:var(--mono);font-size:11.5px;display:flex;align-items:center;gap:8px;color:var(--muted);">
+        Kedalaman (L1–L6):
+        <input id="layer-slider" type="range" min="1" max="6" value="1" oninput="setLayer(Number(this.value))">
+      </label>
+      <div id="layer-btns" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+    </div>
+    <div class="subcard">
+      <div id="rig-details" class="detail-grid"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--cyan)"></i>Lapisan Aktif Terkalibrasi</span>
+        <span><i class="swatch" style="background:var(--alert)"></i>Lapisan Bermasalah (AJP / Pending)</span>
+        <span><i class="swatch" style="background:var(--gold)"></i>Kaliper &amp; Indikator Arah</span>
+        <span><i class="swatch" style="background:var(--muted)"></i>Rangka Plat &amp; Rel Pemandu</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIG 2: CUTOFF GATE & ANALYTICAL DIAL -->
+  <section class="anatomy-card" id="card-gate">
+    <div class="card-head">
+      <span class="fig-id">Fig 2</span>
+      <span class="fig-title">Konveyor Gerbang Cutoff #SJ-4510 &amp; Dial Anomali Table 16-3</span>
+    </div>
+    <div class="stage">
+      <svg id="svg-gate" class="iso" viewBox="0 0 880 430" aria-label="Konveyor isometrik gerbang pisah batas #SJ-4510"></svg>
+    </div>
+    <div class="card-foot">
+      <span class="hint">Interaksi: Klik peti transaksi di rel konveyor atau aktifkan aktuator Sistem Koreksi Cutoff.</span>
+      <span id="gate-readout" class="readout">#FJ-8895 / #SJ-4512 · KIRIM 02/01/24 · SALAH SAJI CUTOFF −Rp 115 JT</span>
+    </div>
+    <div class="controls">
+      <div id="crate-btns" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+      <button type="button" id="btn-fix" onclick="toggleFix()">Sistem: NONAKTIF</button>
+    </div>
+    <div class="subcard">
+      <div id="gate-details" class="detail-grid"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--cyan)"></i>Gerbang Fisik #SJ-4510 (31 Des 2023)</span>
+        <span><i class="swatch" style="background:var(--emerald)"></i>Transaksi Cutoff Sah</span>
+        <span><i class="swatch" style="background:var(--alert)"></i>Pelanggaran Existence / Cutoff (AJP)</span>
+        <span><i class="swatch" style="background:var(--gold)"></i>Peti Sedang Diinspeksi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIG 3: AJP & OPINION SIMULATOR -->
+  <section class="anatomy-card" id="card-ajp">
+    <div class="card-head">
+      <span class="fig-id">Fig 3</span>
+      <span class="fig-title">Panel Kalibrasi AJP 01–05, Ekualisasi SP2DK DJP, &amp; Kunci Opini (SA 700/705)</span>
+    </div>
+    <div class="ajp-panel">
+      <div class="ajp-list" id="ajp-list"></div>
+      <div class="verdict-box">
+        <div>
+          <span id="op-badge" class="badge b-warn">OPINI TERTUNDA (PENDING PROSEDUR ALTERNATIF)</span>
+          <h3 id="op-title" style="font-family:var(--serif);margin:10px 0 6px;color:var(--ink);">Verifikasi Sisa Rp 160 Jt CV Mitra Teknik Abadi Diperlukan</h3>
+          <p id="op-desc" style="font-size:13px;margin:0;color:var(--muted);"></p>
+        </div>
+        <div class="detail-grid" id="op-metrics"></div>
+        <div style="font-family:var(--mono);font-size:11.5px;background:var(--bg);padding:8px 10px;border-radius:4px;border:1px solid var(--line);color:var(--muted);">
+          <strong style="color:var(--cyan);">SP2DK DJP (S-1482/SP2DK/2024):</strong> Batal e-Faktur #FJ-8891 (180 Jt), tunda FP #FJ-8895 (115 Jt) ke Jan 2024, terbitkan Nota Retur #CM-410 (25 Jt), &amp; koreksi fiskal positif beban penyisihan Rp 223,6 Jt. CaLK: ungkap agunan Bank Mandiri Rp 2 M &amp; afiliasi Rp 300 Jt.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// --- AUDIO SYSTEM (WEB AUDIO API) ---
+let audioEnabled = false;
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+
+function playBeep(freq = 440, type = 'sine', duration = 0.08, gainVal = 0.05) {
+  if (!audioEnabled) return;
+  try {
+    initAudio();
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {
+    console.warn("Audio error:", e);
+  }
+}
+
+function toggleAudio() {
+  audioEnabled = !audioEnabled;
+  const btn = document.getElementById("audio-toggle");
+  btn.textContent = audioEnabled ? "🔊 Audio: ON" : "🔇 Audio: OFF";
+  if (audioEnabled) {
+    playBeep(880, 'triangle', 0.15, 0.08);
+  }
+}
+
+// --- THEME SYSTEM ---
+function toggleTheme() {
+  const body = document.body;
+  const currentTheme = body.getAttribute("data-theme");
+  const newTheme = currentTheme === "dark" ? "light" : "dark";
+  body.setAttribute("data-theme", newTheme);
+  document.getElementById("theme-toggle").textContent = newTheme === "dark" ? "☀️ Theme: Light" : "🌙 Theme: Dark";
+  playBeep(520, 'sine', 0.1);
+  renderRig();
+  renderGate();
+}
+
+// --- THEME COLOR TOKENS ---
+function getThemeColors() {
+  const isDark = document.body.getAttribute("data-theme") === "dark";
+  return {
+    chassis: { top: isDark ? "#1e2638" : "#d1d9e6", left: isDark ? "#141a26" : "#b0bccf", right: isDark ? "#0d111a" : "#94a3b8", stroke: isDark ? "#00f0ff" : "#0284c7", sw: "1.2" },
+    tray:    { top: isDark ? "#131b2e" : "#ffffff", left: isDark ? "#0f1524" : "#e2e8f0", right: isDark ? "#0b0f1a" : "#cbd5e1", stroke: isDark ? "#273449" : "#94a3b8", sw: "1.2" },
+    metal:   { top: isDark ? "#222c40" : "#e2e8f0", left: isDark ? "#182030" : "#cbd5e1", right: isDark ? "#101622" : "#94a3b8", stroke: isDark ? "#334155" : "#64748b", sw: "1" },
+    gold:    { top: "#f59e0b", left: "#b45309", right: "#78350f", stroke: "#fbbf24", sw: "1.5" },
+    cyan:    { top: "#00f0ff", left: "#0284c7", right: "#0369a1", stroke: "#38bdf8", sw: "1.5" },
+    emerald: { top: "#10b981", left: "#047857", right: "#065f46", stroke: "#34d399", sw: "1.5" },
+    alert:   { top: "#ef4444", left: "#b91c1c", right: "#991b1b", stroke: "#f87171", sw: "1.5" }
+  };
+}
+
+// --- SYSTEM POWER TOGGLE ---
+let simActive = true;
+function togglePower() {
+  simActive = !simActive;
+  const btn = document.getElementById("btn-power");
+  btn.textContent = `Sistem: ${simActive ? "AKTIF" : "NONAKTIF"}`;
+  btn.classList.toggle("active", simActive);
+  
+  ['card-rig', 'card-gate', 'card-ajp'].forEach(id => {
+    const elCard = document.getElementById(id);
+    if (simActive) {
+      elCard.classList.remove("paused-overlay");
+    } else {
+      elCard.classList.add("paused-overlay");
+    }
+  });
+  playBeep(simActive ? 880 : 220, simActive ? 'sine' : 'sawtooth', 0.15);
+}
+
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function iso(x, y, z, ox, oy) {
+  const s = 0.866, c = 0.5;
+  return [ox + (x - y) * s, oy + (x + y) * c - z];
+}
+function pts(arr) { return arr.map(pt => pt.map(p => p.toFixed(1)).join(",")).join(" "); }
+
+// Parametric isometric solid box (Painter's Order: top, left, right faces)
+function drawBox(parent, x, y, z, dx, dy, dz, ox, oy, colors, extra) {
+  const g = el("g", extra || {}, parent);
+  const p000 = iso(x, y, z, ox, oy), p100 = iso(x + dx, y, z, ox, oy);
+  const p010 = iso(x, y + dy, z, ox, oy), p110 = iso(x + dx, y + dy, z, ox, oy);
+  const p001 = iso(x, y, z + dz, ox, oy), p101 = iso(x + dx, y, z + dz, ox, oy);
+  const p011 = iso(x, y + dy, z + dz, ox, oy), p111 = iso(x + dx, y + dy, z + dz, ox, oy);
+  const stroke = colors.stroke || "#273449";
+  const sw = colors.sw || "1.2";
+  
+  el("polygon", { points: pts([p010, p110, p111, p011]), fill: colors.left, stroke, "stroke-width": sw, "stroke-linejoin": "round" }, g);
+  el("polygon", { points: pts([p100, p110, p111, p101]), fill: colors.right, stroke, "stroke-width": sw, "stroke-linejoin": "round" }, g);
+  el("polygon", { points: pts([p001, p101, p111, p011]), fill: colors.top, stroke, "stroke-width": sw, "stroke-linejoin": "round" }, g);
+  return g;
+}
+
+/* ---------------- FIG 1: 6-LAYER RIG ---------------- */
+const LAYERS = [
+  { id: 1, code: "L1", name: "Laporan Keuangan", un: "Net Sales Rp 71,352 M · EBT Rp 6,000 M", adj: "−Rp 320,0 Jt Sales · −Rp 543,6 Jt EBT", au: "Net Sales Rp 71,032 M · EBT Rp 5,4564 M", note: "Sinyal analitis Table 16-3: AR +20,0% > Sales +12,5%; DSO naik 51,85 → 55,25 hr; penyisihan justru turun 6,50% → 5,00%." },
+  { id: 2, code: "L2", name: "General Ledger (GL)", un: "Akun 1120 Rp 10,800 M · 1121 Rp 540 Jt", adj: "AR −Rp 620,0 Jt · Allow +Rp 223,6 Jt", au: "Akun 1120 Rp 10,180 M · 1121 Rp 763,6 Jt", note: "Detail Tie-In 100% cocok sebelum AJP; reklasifikasi afiliasi membentuk akun 1125 Rp 300 Jt." },
+  { id: 3, code: "L3", name: "Sub-Ledger & Aging AR", un: "12 Kelompok Entitas: Rp 10,800 M", adj: "−Rp 620 Jt di bucket 0–30 hr", au: "Rp 10,180 M · Penyisihan Final Rp 763,6 Jt", note: "Afiliasi PT Indojaya Holding Rp 300 Jt di bucket 0–30 hr; kelompok >90 hr menyumbang 52,4% cadangan." },
+  { id: 4, code: "L4", name: "Jurnal Transaksi", un: "Sales Journal Des 2023: Rp 6,700 M", adj: "SJ-1201 (−180 Jt), SJ-1205 (−115 Jt), SRJ (−25 Jt)", au: "Sales Journal Des 2023 Terkoreksi: Rp 6,405 M", note: "Mencakup SJ, CRJ (in-transit Rp 80 Jt CRJ-2401), SRJ-2401 (CM-410), dan GJ-1201..1203." },
+  { id: 5, code: "L5", name: "Dokumen Sumber (Cutoff)", un: "Batas Gudang: #SJ-4510 (31 Des 2023)", adj: "#FJ-8895/#SJ-4512 (115 Jt) & CM-410 (25 Jt)", au: "Cutoff Penjualan & Retur Tepat Periode 2023", note: "FOB Shipping Point: pengiriman 2 Jan 2024 (#SJ-4512) wajib ditunda; retur diterima 30 Des 2023 (RR-RET-212)." },
+  { id: 6, code: "L6", name: "Dokumen Pendukung & Pajak", un: "4 Konfirmasi, Notulen Bank, SP2DK DJP", adj: "Pending Prosedur Alternatif Rp 160 Jt", au: "Wajib Uji FJ & SJ CV Mitra Teknik Abadi", note: "Side agreement #FJ-8891 (180 Jt), agunan Bank Mandiri Rp 2 M (CaLK), & ekualisasi SP2DK S-1482/2024." }
+];
+
+let activeLayer = 1;
+let auditDir = "vouch";
+
+function renderRig() {
+  const T = getThemeColors();
+  const svg = document.getElementById("svg-rig");
+  svg.innerHTML = "";
+  const ox = 360, oy = 330;
+
+  el("polygon", { points: pts([iso(-20,-20,-18,ox,oy), iso(220,-20,-18,ox,oy), iso(220,170,-18,ox,oy), iso(-20,170,-18,ox,oy)]), fill: document.body.getAttribute("data-theme") === "dark" ? "#05070a" : "#cbd5e1" }, svg);
+  
+  drawBox(svg, 0, 0, 0, 196, 146, 16, ox, oy, T.chassis);
+  [ [12, 8], [180, 8], [12, 130], [180, 130] ].forEach(([bx,by]) => {
+    const [px, py] = iso(bx, by, 16, ox, oy);
+    el("circle", { cx: px, cy: py, r: 3, fill: T.cyan.top, stroke: T.chassis.stroke, "stroke-width": 1 }, svg);
+  });
+
+  drawBox(svg, 12, 8, 16, 14, 14, 248, ox, oy, T.metal);
+  drawBox(svg, 12, 120, 16, 14, 14, 248, ox, oy, T.metal);
+
+  for (let idx = 5; idx >= 0; idx--) {
+    const L = LAYERS[idx];
+    const zBase = 28 + (5 - idx) * 38;
+    const isSel = L.id === activeLayer;
+    const shiftX = isSel ? 22 : 0;
+    const tone = isSel ? T.cyan : T.tray;
+
+    const g = drawBox(svg, 34 + shiftX, 18, zBase, 142, 108, 22, ox, oy, tone, { class: "iso-click" });
+    g.addEventListener("click", () => {
+      if (!simActive) return;
+      setLayer(L.id);
+      playBeep(600 + idx * 50, 'sine', 0.05);
+    });
+
+    const [lx, ly] = iso(176 + shiftX, 34, zBase + 11, ox, oy);
+    el("circle", { cx: lx, cy: ly, r: 4.5, fill: isSel ? T.cyan.top : T.alert.top, stroke: T.chassis.stroke, "stroke-width": 1 }, g);
+
+    const [tx, ty] = iso(105 + shiftX, 72, zBase + 22, ox, oy);
+    const t = el("text", { x: tx, y: ty + 3, "text-anchor": "middle", "font-family": "monospace", "font-size": "10.5", "font-weight": "700", fill: isSel ? (document.body.getAttribute("data-theme") === "dark" ? "#090b10" : "#ffffff") : (document.body.getAttribute("data-theme") === "dark" ? "#e2e8f0" : "#1e293b") }, g);
+    t.textContent = `${L.code} · ${L.name}`;
+  }
+
+  drawBox(svg, 198, 122, 16, 14, 14, 248, ox, oy, T.metal);
+  for (let i = 0; i < 6; i++) {
+    const zTick = 39 + i * 38;
+    const [p1x, p1y] = iso(198, 122, zTick, ox, oy);
+    const [p2x, p2y] = iso(192, 122, zTick, ox, oy);
+    el("line", { x1: p1x, y1: p1y, x2: p2x, y2: p2y, stroke: T.cyan.top, "stroke-width": 1.4 }, svg);
+  }
+
+  const calZ = 28 + (6 - activeLayer) * 38;
+  drawBox(svg, 184, 114, calZ, 34, 26, 18, ox, oy, T.gold);
+
+  drawBox(svg, 250, 20, 0, 110, 95, 22, ox, oy, T.chassis);
+  drawBox(svg, 262, 32, 22, 86, 70, 56, ox, oy, T.metal);
+  const [dx, dy] = iso(305, 67, 78, ox, oy);
+  const dirArrow = auditDir === "vouch" ? "▼ MUNDUR (VOUCHING)" : "▲ MAJU (TRACING)";
+  const dTxt = el("text", { x: dx, y: dy - 8, "text-anchor": "middle", "font-family": "monospace", "font-size": "10", "font-weight": "700", fill: T.cyan.top }, svg);
+  dTxt.textContent = dirArrow;
+  const subTxt = el("text", { x: dx, y: dy + 8, "text-anchor": "middle", "font-family": "monospace", "font-size": "9.5", fill: document.body.getAttribute("data-theme") === "dark" ? "#e2e8f0" : "#1e293b" }, svg);
+  subTxt.textContent = auditDir === "vouch" ? "Asersi: Existence & Val" : "Asersi: Completeness & Cutoff";
+
+  const cur = LAYERS[activeLayer - 1];
+  document.getElementById("rig-readout").textContent = `${cur.code}/6 · ${cur.name.toUpperCase()} · ${cur.adj}`;
+  document.getElementById("rig-details").innerHTML = `
+    <div class="detail-box"><label>Saldo Unaudited / Acuan</label><div>${cur.un}</div></div>
+    <div class="detail-box"><label>Koreksi / Temuan Audit</label><div style="color:var(--alert)">${cur.adj}</div></div>
+    <div class="detail-box"><label>Saldo Audited / Target</label><div style="color:var(--emerald)">${cur.au}</div></div>
+    <div class="detail-box"><label>Fokus Pengujian (${auditDir === "vouch" ? "Vouching Mundur" : "Tracing Maju"})</label><div>${cur.note}</div></div>
+  `;
+  document.getElementById("layer-slider").value = activeLayer;
+  document.getElementById("dir-vouch").classList.toggle("active", auditDir === "vouch");
+  document.getElementById("dir-trace").classList.toggle("active", auditDir === "trace");
+  document.querySelectorAll("#layer-btns button").forEach(b => b.classList.toggle("active", Number(b.dataset.l) === activeLayer));
+}
+
+function setLayer(n) { activeLayer = n; renderRig(); }
+function setDir(d) { auditDir = d; playBeep(700, 'sine', 0.08); renderRig(); }
+
+/* ---------------- FIG 2: CUTOFF GATE ---------------- */
+const DOCS = [
+  { id: "#FJ-8891", sj: "#SJ-4507", cust: "PT Sentosa Retailindo", ship: "2023-12-29", rec: "2023-12-29", amt: 180, ok: false, cls: "Salah Saji Existence (AJP-01)", desc: "Side agreement lisan bebas retur s.d. 31/03/24 & bayar jika laku." },
+  { id: "#FJ-8892", sj: "#SJ-4508", cust: "PT Graha Teknik Utama", ship: "2023-12-30", rec: "2023-12-30", amt: 95, ok: true, cls: "Cutoff Sah 2023", desc: "Dikirim & dijurnal sebelum batas fisik #SJ-4510." },
+  { id: "#FJ-8894", sj: "#SJ-4510", cust: "PT Baja Perkasa", ship: "2023-12-31", rec: "2023-12-31", amt: 85, ok: true, cls: "Batas Akhir 2023 (#SJ-4510)", desc: "Surat Jalan fisik terakhir yang keluar gudang tahun buku 2023." },
+  { id: "#FJ-8895", sj: "#SJ-4512", cust: "CV Karya Logam", ship: "2024-01-02", rec: "2023-12-31", amt: 115, ok: false, cls: "Salah Saji Cutoff (AJP-02)", desc: "Barang dikirim 2 Jan 2024 (> #SJ-4510), tetapi sudah dijurnal 31 Des 2023." },
+  { id: "CM-410", sj: "RR-RET-212", cust: "PT Surya Makmur", ship: "2023-12-30", rec: "2024-01-04", amt: -25, ok: false, cls: "Salah Saji Cutoff Retur (AJP-03)", desc: "Barang retur cacat diterima gudang 30 Des 2023, Credit Memo baru dijurnal 4 Jan 2024." }
+];
+let activeDoc = 3;
+let fixApplied = false;
+
+function renderGate() {
+  const T = getThemeColors();
+  const svg = document.getElementById("svg-gate");
+  svg.innerHTML = "";
+  const ox = 250, oy = 265;
+
+  drawBox(svg, -10, 0, -16, 370, 90, 16, ox, oy, T.chassis);
+  for (let rx = 10; rx < 340; rx += 28) {
+    drawBox(svg, rx, 10, 0, 12, 70, 8, ox, oy, T.metal);
+  }
+
+  drawBox(svg, 172, -6, 0, 14, 14, 115, ox, oy, T.cyan);
+  drawBox(svg, 172, 82, 0, 14, 14, 115, ox, oy, T.cyan);
+  drawBox(svg, 170, -8, 115, 18, 106, 20, ox, oy, T.cyan);
+  const [gx, gy] = iso(179, 45, 136, ox, oy);
+  const gTxt = el("text", { x: gx, y: gy - 5, "text-anchor": "middle", "font-family": "monospace", "font-size": "10.5", "font-weight": "700", fill: T.cyan.top }, svg);
+  gTxt.textContent = "GERBANG #SJ-4510 (31 DES 2023)";
+
+  const positions = [25, 75, 125, 205, 260];
+  DOCS.forEach((d, i) => {
+    const isSel = i === activeDoc;
+    let xPos = positions[i];
+    if (fixApplied && d.id === "#FJ-8895") xPos = 248;
+    const tone = isSel ? T.gold : (d.ok || fixApplied ? T.emerald : T.alert);
+    const h = 28 + Math.min(30, Math.abs(d.amt) / 5);
+    const g = drawBox(svg, xPos, 22, 8, 36, 46, h, ox, oy, tone, { class: "iso-click" });
+    g.addEventListener("click", () => {
+      if (!simActive) return;
+      selectDoc(i);
+      playBeep(500, 'square', 0.05);
+    });
+    const [cx, cy] = iso(xPos + 18, 45, 8 + h, ox, oy);
+    const lbl = el("text", { x: cx, y: cy + 3, "text-anchor": "middle", "font-family": "monospace", "font-size": "9", "font-weight": "700", fill: document.body.getAttribute("data-theme") === "dark" ? "#090b10" : "#ffffff" }, g);
+    lbl.textContent = d.id;
+  });
+
+  const gOx = 670, gOy = 220;
+  drawBox(svg, -45, -45, 0, 120, 120, 20, gOx, gOy, T.chassis);
+  drawBox(svg, -32, -32, 20, 94, 94, 72, gOx, gOy, T.metal);
+  const [cx, cy] = iso(15, 15, 92, gOx, gOy);
+  el("circle", { cx, cy: cy - 28, r: 36, fill: document.body.getAttribute("data-theme") === "dark" ? "#121620" : "#ffffff", stroke: T.cyan.top, "stroke-width": 1.6 }, svg);
+  const angle = fixApplied ? 28 : -42;
+  const rad = (angle - 90) * Math.PI / 180;
+  el("line", { x1: cx, y1: cy - 28, x2: cx + 26 * Math.cos(rad), y2: cy - 28 + 26 * Math.sin(rad), stroke: fixApplied ? T.emerald.top : T.alert.top, "stroke-width": 2.6, "stroke-linecap": "round" }, svg);
+  el("circle", { cx, cy: cy - 28, r: 4, fill: T.cyan.top }, svg);
+  const d1 = el("text", { x: cx, y: cy - 6, "text-anchor": "middle", "font-family": "monospace", "font-size": "10", "font-weight": "700", fill: fixApplied ? T.emerald.top : T.alert.top }, svg);
+  d1.textContent = fixApplied ? "ALLOW 7,50% · DSO 52,31h" : "ALLOW 5,00% · DSO 55,25h";
+  const d2 = el("text", { x: cx, y: cy + 20, "text-anchor": "middle", "font-family": "monospace", "font-size": "9", fill: document.body.getAttribute("data-theme") === "dark" ? "#e2e8f0" : "#1e293b" }, svg);
+  d2.textContent = fixApplied ? "TERKOREKSI (Rp 763,6 Jt)" : "ANOMALI TABLE 16-3 (Rp 540 Jt)";
+
+  const doc = DOCS[activeDoc];
+  document.getElementById("gate-readout").textContent = `${doc.id} / ${doc.sj} · KIRIM ${doc.ship} · ${doc.cls.toUpperCase()} (${doc.amt > 0 ? "Rp " + doc.amt + " Jt" : "−Rp " + Math.abs(doc.amt) + " Jt"})`;
+  document.getElementById("gate-details").innerHTML = `
+    <div class="detail-box"><label>Pelanggan &amp; Dokumen</label><div>${doc.cust} (${doc.id} / ${doc.sj})</div></div>
+    <div class="detail-box"><label>Tgl. Kirim Fisik vs. Jurnal</label><div>Kirim: ${doc.ship} · Jurnal: ${doc.rec}</div></div>
+    <div class="detail-box"><label>Status Uji Pisah Batas</label><div style="color:${doc.ok ? "var(--emerald)" : "var(--alert)"}">${doc.cls}</div></div>
+    <div class="detail-box"><label>Analisis Bukti Audit</label><div>${doc.desc}</div></div>
+  `;
+  const fixBtn = document.getElementById("btn-fix");
+  fixBtn.textContent = `Sistem: ${fixApplied ? "AKTIF" : "NONAKTIF"}`;
+  fixBtn.classList.toggle("active", fixApplied);
+  document.querySelectorAll("#crate-btns button").forEach(b => b.classList.toggle("active", Number(b.dataset.i) === activeDoc));
+}
+
+function selectDoc(i) { activeDoc = i; renderGate(); }
+function toggleFix() {
+  if (!simActive) return;
+  fixApplied = !fixApplied;
+  playBeep(fixApplied ? 900 : 400, 'sine', 0.1);
+  renderGate();
+}
+
+/* ---------------- FIG 3: AJP & OPINION ---------------- */
+const AJPS = [
+  { id: "AJP-01", debit: "4110 Penjualan", credit: "1120 Piutang Usaha", amt: 180.0, ebt: -180.0, ar: -180.0, allow: 0, note: "Pembatalan #FJ-8891 PT Sentosa Retailindo (side agreement)" },
+  { id: "AJP-02", debit: "4110 Penjualan", credit: "1120 Piutang Usaha", amt: 115.0, ebt: -115.0, ar: -115.0, allow: 0, note: "Penundaan cutoff #FJ-8895 / #SJ-4512 CV Karya Logam" },
+  { id: "AJP-03", debit: "4120 Retur Penjualan", credit: "1120 Piutang Usaha", amt: 25.0, ebt: -25.0, ar: -25.0, allow: 0, note: "Koreksi cutoff retur CM-410 PT Surya Makmur" },
+  { id: "AJP-04", debit: "1125 Piutang Berelasi", credit: "1120 Piutang Usaha", amt: 300.0, ebt: 0, ar: -300.0, allow: 0, note: "Reklasifikasi pinjaman induk PT Indojaya Holding" },
+  { id: "AJP-05", debit: "6150 Beban Piutang Tak Tertagih", credit: "1121 Penyisihan", amt: 223.6, ebt: -223.6, ar: 0, allow: 223.6, note: "Kurang saji cadangan aging pasca AJP 01–04" }
+];
+const state = { ajp: [true, true, true, true, true], altDone: false };
+
+function renderAjp() {
+  const list = document.getElementById("ajp-list");
+  list.innerHTML = "";
+  AJPS.forEach((a, i) => {
+    const lbl = document.createElement("label");
+    lbl.className = "ajp-item";
+    lbl.innerHTML = `<input type="checkbox" ${state.ajp[i] ? "checked" : ""} onchange="toggleAjp(${i})">
+      <div><strong style="color:var(--cyan);">${a.id} · Rp ${a.amt.toFixed(1)} Jt</strong> — <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Dr ${a.debit} / Cr ${a.credit}</span><br>
+      <span style="font-size:12px;color:var(--muted)">${a.note}</span></div>`;
+    list.appendChild(lbl);
+  });
+  const alt = document.createElement("label");
+  alt.className = "ajp-item";
+  alt.style.borderColor = "var(--cyan)";
+  alt.innerHTML = `<input type="checkbox" ${state.altDone ? "checked" : ""} onchange="toggleAlt()">
+    <div><strong style="color:var(--cyan);">Prosedur Alternatif Selesai: CV Mitra Teknik Abadi (&gt; TE)</strong><br>
+    <span style="font-size:12px;color:var(--muted)">Verifikasi sisa saldo non-respons Rp 160 Jt ke Faktur &amp; Surat Jalan asli.</span></div>`;
+  list.appendChild(alt);
+
+  let unadjEbt = 0, adjAr = 0, adjAllow = 0;
+  AJPS.forEach((a, i) => {
+    if (state.ajp[i]) { adjAr += a.ar; adjAllow += a.allow; }
+    else { unadjEbt += Math.abs(a.ebt); }
+  });
+  const ebtNow = 6000 + AJPS.reduce((s, a, i) => s + (state.ajp[i] ? a.ebt : 0), 0);
+  const arNow = 10800 + adjAr;
+  const allowNow = 540 + adjAllow;
+
+  const badge = document.getElementById("op-badge");
+  const title = document.getElementById("op-title");
+  const desc = document.getElementById("op-desc");
+  if (unadjEbt >= 300) {
+    badge.className = "badge b-err";
+    badge.textContent = "MODIFIKASI OPINI: WDP / TIDAK WAJAR (SA 705)";
+    title.textContent = `Salah Saji Tidak Dikoreksi Rp ${unadjEbt.toFixed(1)} Jt (≥ PM Rp 300 Jt)`;
+    desc.textContent = "Penolakan manajemen atas penyesuaian material menyebabkan laporan keuangan tidak disajikan secara wajar.";
+  } else if (!state.altDone || unadjEbt >= 150) {
+    badge.className = "badge b-warn";
+    badge.textContent = "OPINI DITANGGUHKAN (PENDING BUKTI SA 505)";
+    title.textContent = "Tunggu Penyelesaian Sisa Rp 160 Jt CV Mitra Teknik Abadi";
+    desc.textContent = "Penerbitan laporan auditor independen ditunda sampai Faktur & Surat Jalan asli atas sisa non-respons diperiksa.";
+  } else {
+    badge.className = "badge b-ok";
+    badge.textContent = "OPINI WAJAR TANPA MODIFIKASIAN (SA 700 + SA 265)";
+    title.textContent = "Seluruh AJP Dibukukan & Bukti Alternatif Terpenuhi";
+    desc.textContent = "Opini Wajar Tanpa Modifikasian dapat diterbitkan disertai komunikasi defisiensi pengendalian internal.";
+  }
+
+  document.getElementById("op-metrics").innerHTML = `
+    <div class="detail-box"><label>Piutang Bruto Proyeksi</label><div style="color:var(--cyan);">Rp ${arNow.toLocaleString("id-ID")} Jt</div></div>
+    <div class="detail-box"><label>Penyisihan Proyeksi</label><div style="color:var(--cyan);">Rp ${allowNow.toFixed(1)} Jt</div></div>
+    <div class="detail-box"><label>EBT Proyeksi</label><div style="color:var(--cyan);">Rp ${ebtNow.toFixed(1)} Jt</div></div>
+    <div class="detail-box"><label>Salah Saji Tak Dikoreksi</label><div style="color:${unadjEbt > 0 ? "var(--alert)" : "var(--emerald)"}">Rp ${unadjEbt.toFixed(1)} Jt</div></div>
+  `;
+}
+function toggleAjp(i) {
+  if (!simActive) return;
+  state.ajp[i] = !state.ajp[i];
+  playBeep(450, 'sine', 0.05);
+  renderAjp();
+}
+function toggleAlt() {
+  if (!simActive) return;
+  state.altDone = !state.altDone;
+  playBeep(550, 'sine', 0.05);
+  renderAjp();
+}
+
+// Init buttons
+const lb = document.getElementById("layer-btns");
+LAYERS.forEach(l => {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.l = l.id; b.textContent = l.code;
+  b.onclick = () => {
+    if (!simActive) return;
+    setLayer(l.id);
+    playBeep(650, 'sine', 0.04);
+  };
+  lb.appendChild(b);
+});
+const cb = document.getElementById("crate-btns");
+DOCS.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.i = i; b.textContent = `${d.id} (${d.amt > 0 ? d.amt : d.amt} Jt)`;
+  b.onclick = () => {
+    if (!simActive) return;
+    selectDoc(i);
+    playBeep(480, 'sine', 0.04);
+  };
+  cb.appendChild(b);
+});
+
+renderRig();
+renderGate();
+renderAjp();
+</script>
+</body>
+</html>
