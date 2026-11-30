@@ -1,0 +1,545 @@
+================================================================================
+LAPORAN HASIL AUDIT SIKLUS PENJUALAN DAN PENAGIHAN (BAB 14)
+PT NUSANTARA JAYA DISTRINDO (PT NJD)
+Tahun Buku Berakhir 31 Desember 2023
+================================================================================
+
+Konteks Simulasi       : Auditing 2 Kelas G (Paket Artefak & Kertas Kerja Audit)
+Standar Acuan          : SPAP / Standar Audit (SA 240, SA 265, SA 330, SA 500,
+                         SA 505) dan PSAK 72
+Cakupan Pemeriksaan    : Laporan Keuangan, Buku Besar (General Ledger), Buku
+                         Pembantu Piutang (AR Sub-Ledger), Jurnal Transaksi,
+                         Dokumen Sumber & Dokumen Pendukung, serta Pemetaan
+                         Spesifikasi Diorama 3D (SKILL.md)
+
+
+1. RINGKASAN EKSEKUTIF DAN PROFIL ENTITAS PT NJD
+--------------------------------------------------------------------------------
+
+PT Nusantara Jaya Distrindo (PT NJD) adalah perusahaan tertutup (nonpublic
+company) yang beroperasi sebagai distributor grosir perangkat keras, perkakas
+industri, dan perlengkapan teknik dengan skema penjualan kredit (on account).
+Berdasarkan daftar harga resmi yang diotorisasi oleh VP Penjualan, lini produk
+utama entitas terdiri atas Perkakas Industri Standar (kode PRK-01) dengan harga
+resmi Rp 500.000 per unit serta Perangkat Keras & Teknik Berat (kode PRK-02)
+dengan harga resmi Rp 1.200.000 per unit.
+
+Untuk tahun buku yang berakhir pada 31 Desember 2023, manajemen PT NJD menyajikan
+Penjualan Bruto sebelum audit sebesar Rp 7.200.000.000, saldo Piutang Usaha
+Bruto pada akun pengendali Buku Besar (kode 1120) sebesar Rp 949.000.000, dan
+Laba Bersih Tahun Berjalan sebesar Rp 390.000.000. Pengujian substantif atas
+transaksi bulan Desember 2023 mengungkap delapan penyimpangan signifikan yang
+berdampak material terhadap kewajaran laporan keuangan tahun buku 2023.
+
+Secara agregat, total salah saji bruto pada siklus penjualan mencapai
+Rp 420.500.000 (terdiri atas lebih saji/overstatement sebesar Rp 362.000.000 dan
+kurang saji/understatement sebesar Rp 58.500.000), yang menghasilkan koreksi
+penurunan neto atas Penjualan Bruto dan Piutang Usaha Bruto sebesar
+Rp 303.500.000. Selain kesalahan pencatatan dan manipulasi pengakuan
+pendapatan, pemeriksaan bukti kas membuktikan adanya penggelapan kas pelanggan
+sebesar Rp 55.000.000 yang disamarkan melalui penghapusan piutang tanpa
+otorisasi dan penerbitan memo kredit retur fiktif, disertai praktik penundaan
+pencatatan penerimaan kas (lapping) akibat rangkap tugas pada fungsi kasir.
+
+Akibat pengakuan koreksi penjualan, pengakuan kerugian penggelapan kas
+Rp 55.000.000, serta penambahan beban piutang tak tertagih Rp 8.000.000, Laba
+Bersih Tahun Berjalan PT NJD terkoreksi turun sebesar Rp 341.500.000, dari
+Rp 390.000.000 (margin bersih 5,5%) menjadi Rp 48.500.000 (margin bersih 0,7%).
+Seluruh salah saji yang teridentifikasi melampaui ambang batas trivial dan wajib
+dibukukan oleh manajemen melalui delapan usulan Jurnal Penyesuaian Audit (AJP-01
+hingga AJP-08) agar laporan keuangan memperoleh Opini Tanpa Modifikasian
+(Unmodified Opinion).
+
+
+2. KERANGKA ALUR KERJA AUDIT DAN EVALUASI PENGENDALIAN INTERNAL
+--------------------------------------------------------------------------------
+
+2.1 Perbandingan Siklus Akuntansi (Maju) dan Siklus Audit (Mundur & Maju)
+
+Penyusunan laporan keuangan oleh manajemen PT NJD berjalan secara maju
+(forward), yakni dari Dokumen Sumber -> Jurnal Transaksi -> Buku Besar (General
+Ledger) dan Buku Pembantu (Sub-Ledger) -> Laporan Keuangan untuk memproses lima
+kelas transaksi: penjualan kredit, penerimaan kas, retur dan potongan penjualan,
+penghapusan piutang tak tertagih, serta estimasi beban piutang tak tertagih.
+
+Sebaliknya, pemeriksaan oleh auditor independen mengombinasikan dua arah alur
+pengujian guna menutup risiko salah saji lebih saji maupun kurang saji:
+
+  a. Siklus Audit Vouching (Arah Mundur / Backward / Top-Down):
+     Dimulai dari (1) Laporan Keuangan, ditelusuri ke (2) Buku Besar (General
+     Ledger), dicocokkan dengan (3) Buku Pembantu Piutang (AR Sub-Ledger),
+     diuji ke (4) Jurnal Transaksi, dan bermuara pada verifikasi (5) Dokumen
+     Sumber serta (6) Dokumen Pendukung. Pengujian ini berfokus pada asersi
+     keterjadian (Occurrence), akurasi (Accuracy), klasifikasi, dan ketepatan
+     waktu (Timing) guna mendeteksi transaksi overstatement seperti Sham Sales
+     (INV-8805), Duplicate Billing (INV-8803), dan Cutoff Error (INV-8806).
+
+  b. Siklus Audit Tracing (Arah Maju / Forward):
+     Bergerak dari dokumen pengiriman fisik di gudang (Bill of Lading) ->
+     Faktur Penjualan -> Jurnal Penjualan -> Buku Besar, serta dari Prelisting
+     penerimaan kas -> Cash Receipts Journal -> Rekening Koran Bank. Pengujian
+     ini berfokus pada asersi kelengkapan (Completeness) guna mendeteksi
+     pengiriman yang belum ditagih seperti Unbilled Shipment (BL-4403) dan
+     penerimaan kas yang digelapkan (WO-012 dan CM-099).
+
+2.2 Kelemahan Pemisahan Tugas dan Titik Otorisasi Kunci
+
+Evaluasi pengendalian internal menunjukkan empat celah struktural yang
+menyebabkan Risiko Pengendalian (Control Risk) pada PT NJD dinilai Tinggi (High):
+
+  1) Rangkap Tugas Kasir dan Pencatat Piutang (Sdr. Bima):
+     Sejak Oktober 2023, Sdr. Bima menerima cek pelanggan dan menyusun daftar
+     awal penerimaan kas (Prelisting of Cash Receipts), sekaligus menginput Cash
+     Receipts Journal (CRJ) serta memutakhirkan AR Database tanpa kewajiban
+     cuti wajib. Ketiadaan pemisahan antara fungsi kustodian aset dan fungsi
+     pencatatan ini langsung memicu praktik lapping serta penggelapan kas
+     sebesar Rp 55.000.000.
+
+  2) Pelanggaran Otorisasi Kredit (Sdr. Raka):
+     Pemesanan dari CV Karya Mandiri pada SJ-1202 (SO-2202) diproses melalui
+     persetujuan lisan (override) manajer penjualan tanpa paraf kredit,
+     meskipun transaksi tersebut mendorong saldo piutang pelanggan menjadi
+     Rp 155.000.000 dan melampaui batas kredit resmi sebesar Rp 150.000.000.
+
+  3) Ketiadaan Kontrol Harga dan Duplikasi Penagihan (Sdri. Maya):
+     Staf penagihan memiliki akses untuk mengubah harga satuan faktur di luar
+     daftar harga resmi (terjadi pada INV-8804 dengan harga Rp 400.000 alih-
+     alih Rp 500.000), serta sistem penagihan tidak memblokir penerbitan faktur
+     ganda atas nomor Bill of Lading yang sama (BL-4401 ditagih pada INV-8801
+     dan INV-8803).
+
+  4) Kelemahan Verifikasi Retur dan Penghapusan Piutang (Write-Off):
+     Credit Memo CM-099 senilai Rp 25.000.000 diterbitkan tanpa dilampiri
+     Receiving Report dari gudang sebagai bukti penerimaan kembali barang.
+     Sementara itu, formulir penghapusan piutang WO-012 senilai Rp 30.000.000
+     hanya ditandatangani oleh staf piutang tanpa otorisasi Direktur atau
+     Kontroler.
+
+
+3. TAHAP 1: ANALISIS LAPORAN KEUANGAN (UNAUDITED VS AUDITED FY 2023)
+--------------------------------------------------------------------------------
+
+Titik awal alur vouching adalah menelaah Laporan Laba Rugi untuk tahun buku yang
+berakhir 31 Desember 2023 serta Laporan Posisi Keuangan per 31 Desember 2023
+(beserta angka komparatif FY 2022 Audited).
+
+3.1 Dampak Penyesuaian pada Laporan Laba Rugi
+
+Penyesuaian audit mengakibatkan pergeseran signifikan pada pos pendapatan, beban
+operasional, dan profitabilitas PT NJD:
+
+  - Penjualan Bruto (Akun 4110):
+    Unaudited Rp 7.200.000.000; dikoreksi neto (Rp 303.500.000) menjadi Audited
+    Rp 6.896.500.000 (tumbuh 6,1% dibandingkan FY 2022 Audited Rp 6.500.000.000).
+
+  - Retur dan Potongan Penjualan (Akun 4120) & Potongan Tunai (Akun 4130):
+    Retur penjualan Unaudited (Rp 120.000.000) dikoreksi +Rp 25.000.000 atas
+    eliminasi retur fiktif CM-099 menjadi Audited (Rp 95.000.000). Potongan
+    tunai tetap sebesar (Rp 40.000.000). Dengan demikian, Penjualan Bersih (Net
+    Sales) turun sebesar Rp 278.500.000, dari Unaudited Rp 7.040.000.000 menjadi
+    Audited Rp 6.761.500.000 (FY 2022 Audited: Rp 6.375.000.000; tumbuh 6,1%
+    YoY).
+
+  - Beban Pokok Penjualan / COGS (Akun 5100) dan Laba Kotor:
+    COGS tetap sebesar (Rp 4.928.000.000) tanpa penyesuaian (FY 2022 Audited:
+    Rp 4.462.500.000). Persediaan dan COGS tidak terdampak oleh faktur fiktif
+    maupun duplikasi penagihan karena sistem perpetual PT NJD hanya memicu
+    mutasi persediaan ketika Bill of Lading fisik diterbitkan oleh gudang.
+    Akibatnya, Laba Kotor turun dari Rp 2.112.000.000 (Gross Margin 30,0%)
+    menjadi Rp 1.833.500.000 (Gross Margin 27,1%, turun 4,1% YoY dari FY 2022
+    sebesar Rp 1.912.500.000).
+
+  - Beban Operasional, Bad Debt, dan Kerugian Fraud Kas:
+    Beban Penjualan, Umum, Sewa, dan Penyusutan (Akun 6110-6140 dan 6160) tidak
+    mengalami penyesuaian, berjumlah (Rp 1.492.000.000), yang terdiri atas:
+    Gaji & Komisi Penjualan 6110 (Rp 640.000.000), Pemasaran & Pengiriman 6120
+    (Rp 210.000.000), Gaji Administrasi & Umum 6130 (Rp 380.000.000), Penyusutan
+    Aset Tetap 6140 (Rp 120.000.000), dan Sewa, Utilitas & Kantor 6160
+    (Rp 142.000.000). Sementara itu, Beban Piutang Tak Tertagih (Akun 6150)
+    bertambah (Rp 8.000.000) dari (Rp 80.000.000) menjadi (Rp 88.000.000), dan
+    pos baru Kerugian Penggelapan Kas (Akun 6190) diakui sebesar
+    (Rp 55.000.000).
+
+  - Laba Usaha (EBIT), EBT, dan Laba Bersih (Net Income):
+    EBIT turun dari Rp 540.000.000 menjadi Rp 198.500.000 (-58,7% YoY dari
+    FY 2022 sebesar Rp 480.500.000). Setelah dikurangi Beban Bunga Pinjaman Bank
+    7110 (Rp 40.000.000) dan PPh Badan 8110 (Rp 110.000.000), Laba Sebelum Pajak
+    (EBT) turun dari Rp 500.000.000 menjadi Rp 158.500.000 (-63,6% YoY),
+    sedangkan Laba Bersih Tahun Berjalan turun 85,8% YoY dari Rp 390.000.000
+    menjadi Rp 48.500.000 (FY 2022 Audited: Rp 340.500.000).
+
+3.2 Dampak Penyesuaian pada Laporan Posisi Keuangan (per 31 Desember 2023)
+
+Seluruh penyesuaian pada pos piutang dan laba berjalan menjaga keseimbangan
+neraca (Total Aset = Total Liabilitas + Ekuitas):
+
+  - Aset Lancar:
+    Kas dan Setara Kas (1110) tetap Rp 435.000.000 (FY 2022: Rp 380.000.000).
+    Piutang Usaha Bruto (1120) turun Rp 303.500.000 dari Rp 949.000.000 menjadi
+    Rp 645.500.000. Cadangan Kerugian Piutang (1121) meningkat Rp 38.000.000 dari
+    (Rp 82.000.000) menjadi (Rp 120.000.000), sehingga Piutang Usaha Neto turun
+    sebesar Rp 341.500.000, dari Rp 867.000.000 menjadi Rp 525.500.000.
+    Persediaan Barang Dagang (1130) Rp 1.148.000.000 dan Beban Dibayar Dimuka
+    (1140) Rp 50.000.000 tidak berubah (total Rp 1.198.000.000). Total Aset
+    Lancar terkoreksi dari Rp 2.500.000.000 menjadi Rp 2.158.500.000.
+
+  - Aset Tidak Lancar dan Total Aset:
+    Aset Tetap Neto (Tanah & Bangunan 1210 Rp 1.800.000.000 + Peralatan Gudang
+    & Kendaraan 1220 Rp 950.000.000 - Akumulasi Penyusutan 1229 Rp 450.000.000)
+    tetap Rp 2.300.000.000. Total Aset turun Rp 341.500.000 dari Rp 4.800.000.000
+    menjadi Rp 4.458.500.000 (FY 2022: Rp 4.365.000.000).
+
+  - Liabilitas dan Ekuitas:
+    Total Liabilitas tetap Rp 1.600.000.000 (Utang Usaha 2110 Rp 780.000.000 +
+    Beban Masih Harus Dibayar & Utang Pajak 2120 Rp 170.000.000 + Utang Bank
+    Jangka Panjang 2210 Rp 650.000.000). Total Ekuitas turun Rp 341.500.000
+    dari Rp 3.200.000.000 menjadi Rp 2.858.500.000 (Modal Saham Disetor 3110
+    Rp 2.000.000.000 + Saldo Laba Awal 3120 Rp 810.000.000 + Laba Bersih Tahun
+    Berjalan 3130 Rp 48.500.000). Total Liabilitas dan Ekuitas Audited sama
+    persis dengan Total Aset Audited sebesar Rp 4.458.500.000.
+
+
+4. TAHAP 2 & 3: GENERAL LEDGER, AR SUB-LEDGER, DAN REKONSILIASI
+--------------------------------------------------------------------------------
+
+4.1 Ikhtisar Mutasi Buku Besar (General Ledger) Bulan Desember 2023
+
+Penelusuran saldo dari Laporan Keuangan ke akun pengendali Buku Besar (Tahap 2)
+memastikan keterkaitan antara saldo per 30 November 2023, mutasi jurnal bulan
+Desember 2023, saldo Unaudited 31 Desember, dan saldo Audited:
+
+  - 1110 Kas di Bank (Debit): Awal Rp 420.000.000 + Debit Des Rp 150.000.000 -
+    Kredit Des Rp 135.000.000 = Unaudited & Audited Rp 435.000.000.
+  - 1120 Piutang Usaha (Debit): Awal Rp 650.000.000 + Debit Des Rp 504.000.000 -
+    Kredit Des Rp 205.000.000 = Unaudited Rp 949.000.000 -> Net AJP
+    (Rp 303.500.000) -> Audited Rp 645.500.000.
+  - 1121 Cadangan Kerugian Piutang (Kredit): Awal Rp 90.000.000 - Debit Des
+    Rp 30.000.000 (penghapusan WO-012) + Kredit Des Rp 22.000.000 (estimasi Q4)
+    = Unaudited Rp 82.000.000 -> Net AJP +Rp 38.000.000 (Rp 30.000.000 pemulihan
+    WO-012 dan Rp 8.000.000 tambahan penyisihan) -> Audited Rp 120.000.000.
+  - 1130 Persediaan Barang Dagang (Debit): Awal Rp 1.180.000.000 + Debit Des
+    Rp 290.000.000 - Kredit Des Rp 322.000.000 = Unaudited & Audited
+    Rp 1.148.000.000.
+  - 4110 Penjualan Kredit (Kredit): Awal Rp 6.696.000.000 + Kredit Des
+    Rp 504.000.000 = Unaudited Rp 7.200.000.000 -> Net AJP (Rp 303.500.000) ->
+    Audited Rp 6.896.500.000.
+  - 4120 Retur Penjualan (Debit): Awal Rp 95.000.000 + Debit Des Rp 25.000.000
+    = Unaudited Rp 120.000.000 -> Net AJP (Rp 25.000.000) -> Audited
+    Rp 95.000.000.
+  - 4130 Potongan Tunai Penjualan (Debit): Unaudited & Audited Rp 40.000.000.
+  - 6150 Beban Piutang Tak Tertagih (Debit): Awal Rp 58.000.000 + Debit Des
+    Rp 22.000.000 = Unaudited Rp 80.000.000 -> Net AJP +Rp 8.000.000 -> Audited
+    Rp 88.000.000.
+  - 6190 Kerugian Penggelapan Kas (Debit): Awal Rp 0 -> Net AJP +Rp 55.000.000
+    -> Audited Rp 55.000.000.
+
+4.2 Rekonsiliasi Detail Tie-In dan Aged Trial Balance (Sub-Ledger Piutang)
+
+Pada Tahap 3, perbandingan antara akun pengendali GL 1120 (Rp 949.000.000)
+terhadap total rincian saldo pada AR Sub-Ledger yang mencakup 9 entitas
+pelanggan (Rp 937.000.000) mengungkap selisih pencatatan (Detail Tie-In error)
+sebesar Rp 12.000.000. Penelusuran kronologis membuktikan bahwa pada tanggal
+18 Desember 2023, faktur INV-8804 (SJ-1204) untuk UD Timur Jaya dicatat sebesar
+Rp 32.000.000 dalam Sales Journal dan General Ledger, tetapi hanya terposting
+sebesar Rp 20.000.000 ke dalam kartu piutang Sub-Ledger pelanggan (kurang
+posting Rp 12.000.000). Setelah memperhitungkan selisih posting tersebut,
+selisih yang belum terjelaskan adalah Rp 0 (teridentifikasi 100%). Secara neto,
+AR Sub-Ledger terkoreksi sebesar (Rp 291.500.000) — berasal dari koreksi
+posting +Rp 12.000.000 dikurangi dampak neto AJP (Rp 303.500.000) — dari
+Rp 937.000.000 menjadi Rp 645.500.000.
+
+Berdasarkan Aged Trial Balance (Unaudited Rp 937.000.000), struktur umur piutang
+sebelum koreksi terdiri atas kategori 0-30 hari sebesar Rp 597.000.000,
+kategori 31-60 hari sebesar Rp 300.000.000, kategori 61-90 hari sebesar
+Rp 40.000.000 (seluruhnya pada CV Karya Mandiri), dan lebih dari 90 hari Rp 0.
+
+Rekapitulasi saldo per pelanggan dari Unaudited Sub-Ledger menuju saldo Audited
+adalah sebagai berikut:
+
+  1. CUST-01 PT Baja Sentosa (Limit Kredit Rp 200.000.000):
+     Saldo Unaudited SL Rp 200.000.000 (awal Rp 100 jt + Des Rp 100 jt).
+     Dikoreksi AJP-01 sebesar (Rp 50.000.000) atas eliminasi duplicate billing
+     INV-8803 menjadi Saldo Audited Rp 150.000.000.
+
+  2. CUST-02 CV Karya Mandiri (Limit Kredit Rp 150.000.000):
+     Saldo Unaudited SL Rp 155.000.000 (awal Rp 140 jt + Des Rp 60 jt - kredit
+     Rp 45 jt; umur 0-30 hari Rp 60 jt, 31-60 hari Rp 55 jt, 61-90 hari
+     Rp 40 jt). Saldo bruto Rp 155.000.000 dinyatakan valid karena pengiriman
+     BL-4402 benar terjadi, namun melebihi limit kredit dan memiliki tunggakan
+     tua 61-90 hari sehingga memicu tambahan CKP Rp 8.000.000 melalui AJP-08.
+
+  3. CUST-03 PT Mitra Konstruksi (Limit Kredit Rp 180.000.000):
+     Saldo Unaudited SL Rp 85.000.000. Ditambah AJP-02 sebesar +Rp 48.000.000
+     untuk mengakui pengiriman BL-4403 yang belum ditagih, sehingga Saldo
+     Audited menjadi Rp 133.000.000.
+
+  4. CUST-04 UD Timur Jaya (Limit Kredit Rp 120.000.000):
+     Saldo Unaudited SL Rp 75.000.000 (awal Rp 55 jt + posting kurang Rp 20 jt).
+     Ditambah koreksi posting Sub-Ledger +Rp 12.000.000 dan AJP-03 akurasi
+     kuantitas serta harga +Rp 10.500.000, menghasilkan Saldo Audited sebesar
+     Rp 97.500.000.
+
+  5. CUST-05 PT Indo Teknik (Limit Kredit Rp 250.000.000):
+     Saldo Unaudited SL Rp 147.000.000 (awal Rp 120 jt + Des Rp 72 jt - kredit
+     Rp 45 jt). Dikoreksi AJP-05 sebesar (Rp 72.000.000) akibat kesalahan pisah
+     batas (cutoff) INV-8806 menjadi Saldo Audited Rp 75.000.000.
+
+  6. CUST-06 PT Sinar Abadi (Limit Kredit Rp 200.000.000):
+     Saldo Unaudited SL Rp 35.000.000 (awal Rp 95 jt - kredit Rp 60 jt). Valid
+     dan terkonfirmasi positif, sehingga Saldo Audited tetap Rp 35.000.000.
+
+  7. CUST-07 PT Delta Logistik (Limit Kredit Rp 100.000.000):
+     Saldo awal Rp 30.000.000 dihapus melalui WO-012 menjadi Rp 0. Pelanggan
+     telah melunasi pada Prelisting 14 Des 2023 tetapi kasnya digelapkan;
+     Saldo Audited piutang tetap Rp 0 dan CKP dipulihkan melalui AJP-06.
+
+  8. CUST-08 PT Putra Perkasa (Limit Kredit Rp 100.000.000):
+     Saldo awal Rp 25.000.000 ditutup melalui CM-099 menjadi Rp 0. Pelanggan
+     telah melunasi pada Prelisting 22 Des 2023 tetapi kasnya digelapkan;
+     Saldo Audited piutang tetap Rp 0 dan retur fiktif dieliminasi via AJP-07.
+
+  9. NON-REG PT Cahaya Fiktif (Tidak Terdaftar di Master; Limit Rp 0):
+     Saldo Unaudited SL Rp 240.000.000 (INV-8805). Dieliminasi penuh melalui
+     AJP-04 sebesar (Rp 240.000.000) menjadi Saldo Audited Rp 0.
+
+Total keseluruhan Piutang Usaha Audited pada AR Sub-Ledger adalah sebesar
+Rp 645.500.000, yang cocok 100% dengan saldo akun pengendali General Ledger 1120
+Audited.
+
+
+5. TAHAP 4, 5 & 6: PENGUJIAN JURNAL, DOKUMEN SUMBER, DAN PROOF OF CASH
+--------------------------------------------------------------------------------
+
+5.1 Pengujian Sales Journal dan Dokumen Penjualan (Vouching & Tracing)
+
+Total Sales Journal Desember 2023 berjumlah Rp 504.000.000 (enam entri jurnal
+SJ-1201 hingga SJ-1206). Pengujian 3-way match (Customer Order, Sales Order,
+Bill of Lading) dan pencocokan daftar harga resmi terhadap tiap entri
+menghasilkan temuan berikut:
+
+  - SJ-1201 (04 Des 2023 | INV-8801 | PT Baja Sentosa | BL-4401 | Rp 50.000.000):
+    100 unit PRK-01 @ Rp 500.000 dengan CO-3101 dan SO-2201 disetujui. Status:
+    VALID (3-way match lengkap).
+
+  - SJ-1202 (08 Des 2023 | INV-8802 | CV Karya Mandiri | BL-4402 | Rp 60.000.000):
+    50 unit PRK-02 @ Rp 1.200.000 dengan CO-3102 dan BL-4402 valid, namun
+    SO-2202 diproses via override lisan melewati limit kredit Rp 150.000.000
+    (saldo akhir Rp 155.000.000). Melanggar asersi Realizable Value / otorisasi
+    kredit, ditindaklanjuti dengan tambahan CKP Rp 8.000.000 (AJP-08).
+
+  - SJ-1203 (12 Des 2023 | INV-8803 | PT Baja Sentosa | BL-4401 | Rp 50.000.000):
+    Menggunakan ulang CO-3101, SO-2201, dan BL-4401 yang sudah ditagih pada
+    INV-8801 (04 Des). Anomali Duplicate Billing yang melanggar asersi
+    Occurrence; dikoreksi turun Rp 50.000.000 (AJP-01).
+
+  - Transaksi Belum Dicatat (15 Des 2023 | Belum Terbit Faktur | PT Mitra
+    Konstruksi | BL-4403 | Nilai Jual Rp 48.000.000):
+    Melalui prosedur tracing maju dari urutan nomor Bill of Lading gudang,
+    ditemukan CO-3103, SO-2203 (disetujui), dan BL-4403 atas pengiriman fisik
+    40 unit PRK-02 (@ Rp 1.200.000) pada 15 Desember 2023 yang belum pernah
+    diterbitkan faktur maupun dicatat di Sales Journal (Unbilled Shipment).
+    Melanggar asersi Completeness; dikoreksi naik +Rp 48.000.000 (AJP-02).
+
+  - SJ-1204 (18 Des 2023 | INV-8804 | UD Timur Jaya | BL-4404 | Rp 32.000.000):
+    Termin faktur tercatat Kredit Net 30 Hari. Dokumen CO-3104, SO-2204, dan
+    BL-4404 menunjukkan pengiriman aktual sebanyak 85 unit PRK-01 yang dengan
+    harga resmi Rp 500.000 seharusnya bernilai Rp 42.500.000. Namun, faktur
+    INV-8804 hanya menagih 80 unit @ Rp 400.000 (Rp 32.000.000) dan hanya
+    terposting Rp 20.000.000 di Sub-Ledger. Melanggar asersi Accuracy sebesar
+    kurang catat Rp 10.500.000 (AJP-03) serta Detail Tie-In Rp 12.000.000.
+
+  - SJ-1205 (28 Des 2023 | INV-8805 | PT Cahaya Fiktif | Tanpa BL |
+    Rp 240.000.000):
+    Faktur bertanggal 28 Desember 2023 (termin Kredit Net 30 Hari) menagih 200
+    unit PRK-02 @ Rp 1.200.000 kepada entitas NON-REG yang tidak terdaftar di
+    master pelanggan, tanpa Customer Order, tanpa Sales Order, dan tanpa Bill
+    of Lading maupun bukti penerimaan pelanggan. Anomali Sham Sales akhir tahun
+    yang melanggar asersi Occurrence; dieliminasi penuh Rp 240.000.000 (AJP-04).
+
+  - SJ-1206 (30 Des 2023 | INV-8806 | PT Indo Teknik | BL-4406 | Rp 72.000.000):
+    Didukung CO-3106 dan SO-2206 (disetujui), penagihan 60 unit PRK-02 @
+    Rp 1.200.000 dicatat ke Sales Journal pada 30 Desember 2023, padahal barang
+    baru keluar dari gudang berdasarkan BL-4406 pada tanggal 3 Januari 2024.
+    Melanggar asersi Timing / Cutoff dan PSAK 72; dikoreksi turun Rp 72.000.000
+    (AJP-05).
+
+Dengan demikian, total Sales Journal Audited bulan Desember 2023 adalah
+Rp 200.500.000 (Rp 504.000.000 dikurangi koreksi neto Rp 303.500.000).
+
+5.2 Proof of Cash Receipts, Skema Lapping, dan Jurnal Umum / Retur
+
+Rekonsiliasi silang antara Prelisting penerimaan kas, Remittance Advices,
+Rekening Koran Bank, Cash Receipts Journal (CRJ), Sales Returns Journal (SRJ),
+dan General Journal (GJ) mengungkap penyimpangan kas serius pada Desember 2023:
+
+  1) Skema Lapping Penerimaan Kas (CRJ-1201 s.d. CRJ-1203):
+     - CRJ-1201 (Dokumen REM-8750 | PT Indo Teknik | INV-8750 | Rp 45.000.000):
+       Kas masuk di Prelisting dan disetor ke bank pada 5 Desember 2023, namun
+       baru dicatat ke CRJ pada 11 Desember 2023 (ditunda 6 hari, ditutup
+       menggunakan cek dari CV Karya Mandiri).
+     - CRJ-1202 (Dokumen REM-8762 | CV Karya Mandiri | INV-8762 | Rp 45.000.000):
+       Kas masuk di Prelisting dan disetor ke bank pada 11 Desember 2023, namun
+       baru dicatat ke CRJ pada 18 Desember 2023 (ditunda 7 hari, ditutup
+       menggunakan dana pelunasan dari PT Sinar Abadi).
+     - CRJ-1203 (Dokumen REM-8770 | PT Sinar Abadi | INV-8770 | Rp 60.000.000):
+       Diterima, disetor ke bank, dan dicatat tepat waktu pada 18 Desember 2023
+       (Valid).
+
+  2) Penggelapan Kas Rp 55.000.000 dan Estimasi Q4 (SRJ-1201, GJ-1201, GJ-1202):
+     Total kas pelanggan yang diterima menurut Prelisting Desember 2023 adalah
+     Rp 205.000.000, sedangkan yang disetor ke bank dan dicatat pada CRJ hanya
+     Rp 150.000.000. Selisih Rp 55.000.000 tersebut digelapkan oleh kasir
+     (Sdr. Bima) dan ditutup melalui dua pencatatan fiktif, selain entri
+     estimasi penyisihan piutang reguler:
+     - GJ-1201 / WO-012 (PT Delta Logistik | INV-8788): Kas Rp 30.000.000
+       diterima di Prelisting 14 Desember 2023 tetapi tidak disetor ke bank dan
+       tidak dicatat di CRJ. Pada 20 Desember 2023, saldo piutang dihapus
+       melalui GJ-1201 (Dr. CKP 1121 / Cr. Piutang 1120) hanya dengan tanda
+       tangan staf piutang tanpa otorisasi Kontroler/Direktur.
+     - SRJ-1201 / CM-099 (PT Putra Perkasa | INV-8790): Kas Rp 25.000.000
+       diterima di Prelisting 22 Desember 2023 tetapi tidak disetor ke bank.
+       Pada 23 Desember 2023, saldo piutang ditutup dengan SRJ-1201 (Dr. Retur
+       Penjualan 4120 / Cr. Piutang 1120) tanpa Receiving Report gudang.
+     - GJ-1202 / MEMO-Q4 (31 Des 2023 | Umum Q4): Entri estimasi akhir tahun
+       sebesar Rp 22.000.000 (Dr. Beban Piutang Tak Tertagih 6150 / Cr. CKP
+       1121) dengan otorisasi Kontroler, yang tercatat kurang Rp 8.000.000
+       karena belum memperhitungkan risiko kredit akibat override CV Karya
+       Mandiri.
+
+
+6. PROGRAM AUDIT, USULAN AJP (AJP-01 S.D. AJP-08), DAN IMPLIKASI BAB 16
+--------------------------------------------------------------------------------
+
+6.1 Performance Format Audit Program (Gabungan TOC dan STOT)
+
+Untuk mengefisienkan pelaksanaan pengujian pengendalian (TOC) dan pengujian
+substantif atas transaksi (STOT) tanpa pengulangan bukti, enam prosedur audit
+terpadu diterapkan sebagai berikut:
+
+  1. Menggunakan perangkat lunak audit untuk menjumlahkan (foot & cross-foot)
+     Sales Journal dan CRJ, menelusuri total ke GL (4110, 1120, 1110), serta
+     memeriksa rekonsiliasi bulanan Sub-Ledger vs GL (memenuhi tujuan Posting
+     & Summarization; mendeteksi selisih Rp 12.000.000).
+  2. Mempertanggungjawabkan urutan numerik Bill of Lading (BL-4401 s.d. BL-4406)
+     di gudang dan menelusuri (trace) ke Sales Invoice serta Sales Journal
+     (memenuhi tujuan Completeness; mengungkap unbilled BL-4403 Rp 48.000.000).
+  3. Memeriksa urutan nomor Sales Invoice pada Sales Journal untuk mendeteksi
+     nomor ganda, lalu melakukan vouching sampel ke AR Database, Sales Invoice,
+     BL, SO, dan CO termasuk verifikasi 3-way match, harga resmi, dan tanggal
+     kirim (memenuhi tujuan Occurrence, Accuracy, Classification, dan Timing;
+     mengungkap Sham Sales, Duplicate Billing, Error Harga/Qty, dan Cutoff).
+  4. Memperoleh Prelisting of Cash Receipts dan Remittance Advices, lalu
+     menelusurinya ke CRJ, AR Database, dan Rekening Koran Bank dengan
+     mencocokkan nama pelanggan, nominal, dan tanggal (memenuhi tujuan
+     Completeness, Accuracy, dan Timing; mendeteksi skema lapping Sdr. Bima).
+  5. Menyusun Proof of Cash Receipts bulan Desember 2023 dengan merekonsiliasi
+     total Prelisting (Rp 205.000.000), total setoran Bank (Rp 150.000.000),
+     dan total CRJ (Rp 150.000.000) untuk memastikan Occurrence dan Completeness
+     kas.
+  6. Memeriksa seluruh Credit Memo dan Form Write-Off atas bukti otorisasi
+     manajemen, Receiving Report barang retur, serta bukti investigasi
+     kepailitan debitur (mengungkap penggelapan kas Rp 55.000.000 pada WO-012
+     dan CM-099).
+
+6.2 Schedule of Proposed Audit Adjustments (AJP-01 s.d. AJP-08)
+
+Delapan jurnal penyesuaian yang diusulkan kepada manajemen PT NJD dengan total
+nilai bruto Rp 483.500.000 adalah sebagai berikut:
+
+  - AJP-01 | Dr. Penjualan (4110) / Cr. Piutang Usaha (1120) | Rp 50.000.000
+    Dasar: Eliminasi penagihan ganda INV-8803 atas BL-4401 (PT Baja Sentosa;
+    melanggar Occurrence).
+  - AJP-02 | Dr. Piutang Usaha (1120) / Cr. Penjualan (4110) | Rp 48.000.000
+    Dasar: Pengakuan pengiriman 40 unit PRK-02 BL-4403 yang belum ditagih
+    (PT Mitra Konstruksi; melanggar Completeness).
+  - AJP-03 | Dr. Piutang Usaha (1120) / Cr. Penjualan (4110) | Rp 10.500.000
+    Dasar: Koreksi kekurangan kuantitas (80 -> 85 unit) dan harga (Rp 400.000
+    -> Rp 500.000) pada INV-8804 / BL-4404 (UD Timur Jaya; melanggar Accuracy).
+    Catatan: Disertai koreksi posting Sub-Ledger +Rp 12.000.000 agar cocok
+    dengan GL 1120.
+  - AJP-04 | Dr. Penjualan (4110) / Cr. Piutang Usaha (1120) | Rp 240.000.000
+    Dasar: Eliminasi penjualan fiktif (Sham Sales) INV-8805 tanpa SO/BL kepada
+    entitas non-master PT Cahaya Fiktif (melanggar Occurrence).
+  - AJP-05 | Dr. Penjualan (4110) / Cr. Piutang Usaha (1120) | Rp 72.000.000
+    Dasar: Eliminasi kesalahan pisah batas INV-8806 karena barang BL-4406 baru
+    dikirim tanggal 3 Januari 2024 (PT Indo Teknik; melanggar Timing/Cutoff).
+  - AJP-06 | Dr. Kerugian Penggelapan Kas (6190) / Cr. CKP (1121) |
+    Rp 30.000.000
+    Dasar: Pemulihan saldo Cadangan Kerugian Piutang atas penghapusan ilegal
+    WO-012 / GJ-1201 dan pengakuan kerugian fraud kas (PT Delta Logistik).
+  - AJP-07 | Dr. Kerugian Penggelapan Kas (6190) / Cr. Retur Penjualan (4120) |
+    Rp 25.000.000
+    Dasar: Eliminasi retur fiktif CM-099 / SRJ-1201 tanpa Receiving Report dan
+    pengakuan kerugian fraud kas (PT Putra Perkasa).
+  - AJP-08 | Dr. Beban Piutang Tak Tertagih (6150) / Cr. CKP (1121) |
+    Rp 8.000.000
+    Dasar: Tambahan penyisihan piutang tak tertagih atas risiko kolektibilitas
+    akibat override limit kredit CV Karya Mandiri (SJ-1202) dan saldo berumur
+    61-90 hari (melanggar Realizable Value).
+
+6.3 Implikasi terhadap Pengujian Rinci Saldo (Bab 16) dan Tata Kelola
+
+Karena seluruh temuan di atas memaksa penilaian Control Risk ke tingkat Tinggi
+(High), strategi pengujian rinci saldo piutang usaha pada Bab 16 harus
+diperketat sesuai SA 330, SA 505, SA 240, dan SA 265:
+
+  1. Konfirmasi Piutang Usaha Wajib Positif:
+     Auditor dilarang menggunakan konfirmasi negatif dan wajib mengirimkan
+     Konfirmasi Positif tepat pada tanggal neraca 31 Desember 2023 dengan
+     ukuran sampel yang diperluas secara signifikan.
+  2. Perluasan Uji Pisah Batas (Cutoff Test):
+     Auditor memeriksa 10 transaksi penjualan terakhir sebelum 31 Desember 2023
+     dan 10 transaksi penjualan pertama pada awal Januari 2024 terhadap
+     Bill of Lading fisik guna menjamin kepatuhan terhadap PSAK 72.
+  3. Evaluasi CKP melalui Subsequent Cash Receipts:
+     Menguji penerimaan kas setelah tanggal neraca (termasuk konfirmasi atas
+     saldo tua CV Karya Mandiri Rp 155.000.000) untuk memvalidasi kecukupan
+     saldo CKP Audited sebesar Rp 120.000.000.
+  4. Komunikasi Tata Kelola dan Rekomendasi Perbaikan:
+     Auditor wajib mengomunikasikan kelemahan material pengendalian internal
+     (rangkap tugas kasir/AR, kontrol harga & penomoran ganda, override kredit,
+     serta lemahnya otorisasi retur dan write-off) beserta indikasi kuat
+     penggelapan kas sebesar Rp 55.000.000 secara tertulis kepada Direksi dan
+     Komite Audit sesuai SA 240 dan SA 265.
+
+
+7. PEMETAAN ARTEFAK KASUS KE DIORAMA 3D ISOMETRIK (PANDUAN SKILL.MD V5.7.0)
+--------------------------------------------------------------------------------
+
+Sebagai penutup laporan untuk mendukung visualisasi media interaktif berbasis
+panduan Diorama 3D (SKILL.md v5.7.0), elemen-elemen audit PT NJD dipetakan ke
+dalam spesifikasi panggung diorama Three.js sebagai berikut:
+
+  - Arsitektur Panggung, Kamera, dan Preset Visual:
+    Panggung diorama dibangun di atas slab 21 x 14 x 0,42 meter dengan empat
+    world-space clipping planes di tepi slab agar elemen yang keluar-masuk
+    batas panggung terpotong rapi. Kamera menggunakan OrbitControls bebas serta
+    tombol Reset ke sudut tiga perempat isometrik (fov 20,5 derajat, azimut 45
+    derajat, elevasi 33 derajat untuk preset Classic Pixel Art; atau fov 26
+    derajat, azimut 38 derajat, elevasi 27,5 derajat untuk preset Stroked-Toon
+    dan Pixel + Stroke). Untuk mode edukasional dengan antarmuka pengguna,
+    tampilan mengacu pada kontrak visual V8: latar belakang #f7f7f5 dengan satu
+    kartu kanan selebar 360px (atau bottom dock pada lebar layar <= 880px)
+    serta pemisahan mode Eksplorasi dan Penjelasan Kausal.
+
+  - Pengkodean Warna KKP dan Zona Spasial 5 Tahap Audit:
+    Zona fungsional di atas slab mencerminkan alur mundur Vouching (Laporan
+    Keuangan -> General Ledger -> AR Sub-Ledger -> Jurnal -> Dokumen Sumber)
+    dan alur maju Tracing dari dermaga pengiriman (+Z) ke jurnal. Penandaan
+    visual mengikuti konvensi warna Kertas Kerja Pemeriksaan PT NJD: Biru Muda
+    (#DCE6F1) untuk zona data input klien, Hijau Muda (#E2EFDA) untuk kalkulasi
+    otomatis yang tervalidasi, dan Oranye Lembut (#FCE4D6) untuk penanda
+    delapan anomali audit (AJP-01 s.d. AJP-08).
+
+  - Pemeran (Cast), Siklus Waktu, dan Verifikasi Deterministik:
+    Figur manusia (Auditor, Sdri. Maya, Sdr. Bima, dan staf terkait) dibangun
+    menggunakan standar proporsi 1,69 meter (tinggi panggul 0,86 m, bahu 0,415 m
+    di atas panggul, dan kepala 0,584 m). Seluruh animasi dan alur peristiwa
+    dijalankan sebagai fungsi murni dari waktu t pada siklus loop 46 detik (40
+    Hz) serta mengekspos fungsi window.__diorama.freeze(t) agar setiap titik
+    pembuktian audit dan inspeksi bebas intersepsi (action clearance) dapat
+    dibekukan serta diverifikasi secara deterministik.
+
+================================================================================
+AKHIR LAPORAN
+================================================================================

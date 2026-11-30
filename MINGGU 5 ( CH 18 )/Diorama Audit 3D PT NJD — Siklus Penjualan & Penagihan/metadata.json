@@ -1,0 +1,6 @@
+{
+  "name": "Diorama Audit 3D PT NJD — Siklus Penjualan & Penagihan",
+  "description": "Diorama 3D isometrik interaktif berbasis Three.js untuk simulasi audit siklus penjualan dan penagihan PT Nusantara Jaya Distrindo (FY 2023): Vouching, Tracing, 8 AJP, Proof of Cash, Lapping, dan Bab 16.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

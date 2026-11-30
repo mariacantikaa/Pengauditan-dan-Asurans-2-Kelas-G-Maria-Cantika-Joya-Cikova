@@ -1,0 +1,6 @@
+{
+  "name": "PT. ABC Audit 3D",
+  "description": "Simulasi Isometric 3D Alur Operasional Manufaktur Mebel & Praktikum Auditing PT. ABC",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
